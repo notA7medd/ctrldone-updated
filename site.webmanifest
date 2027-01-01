@@ -2,13 +2,13 @@
   "name": "ctrldone",
   "short_name": "ctrldone",
   "lang": "en",
-  "start_url": "/ctrldone-mineral/",
-  "scope": "/ctrldone-mineral/",
+  "start_url": "/ctrldone-updated/",
+  "scope": "/ctrldone-updated/",
   "display": "browser",
   "background_color": "#f7f7f4",
   "theme_color": "#f7f7f4",
   "icons": [
-    {"src":"/ctrldone-mineral/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"/ctrldone-mineral/logo-512.png","sizes":"512x512","type":"image/png"}
+    {"src":"/ctrldone-updated/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/ctrldone-updated/logo-512.png","sizes":"512x512","type":"image/png"}
   ]
 }

@@ -3,6 +3,6 @@ import { origin } from './src/config/domain.mjs';
 
 export default defineConfig({
   site: origin,
-  base: '/',
+  base: '/ctrldone-updated',
   build: { format: 'directory' },
 });
