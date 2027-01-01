@@ -17,10 +17,10 @@ const b=import.meta.env.BASE_URL;
 <style>
  hero-glass{display:block;height:calc(max(560px,100svh - 83px) + min(34svh,240px));background:#020303;color:#f6f4ef;touch-action:pan-y;user-select:none}
  .stage{position:sticky;top:83px;height:max(560px,calc(100svh - 83px));overflow:hidden;isolation:isolate}
- .stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,#0009 100%),linear-gradient(transparent 52%,#020303f2)}
+ .stage::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 48%,#0005 100%),linear-gradient(transparent 58%,#020303d9)}
  .copy,.tip,.tags{z-index:1}
  .tags{position:absolute;inset:0;pointer-events:none}
- .tags :global(span){position:absolute;left:0;top:0;white-space:nowrap;font-size:clamp(.72rem,.9vw,.9rem);font-weight:500;padding:8px 14px;border-radius:99px;border:1px solid #ffffff3b;background:#071012d9;color:#f6f4ef;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0005}
+ .tags :global(span){position:absolute;left:0;top:0;white-space:nowrap;font-size:clamp(.72rem,.9vw,.9rem);font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid #ffffff55;background:#071012ee;color:#fff;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0005}
  :global(.wait) .copy>*,:global(.wait) .tip{opacity:0}
  :global(.in) .copy>*{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
  :global(.in) .row{animation-delay:.25s}
@@ -61,7 +61,7 @@ const b=import.meta.env.BASE_URL;
   const soft=document.createElement('canvas');soft.width=soft.height=128;
   const c=soft.getContext('2d')!,gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#fff0');c.fillStyle=gr;c.fillRect(0,0,128,128);
   const glow=new T.CanvasTexture(soft);
-  const glass=(col:string)=>new T.MeshPhysicalMaterial({color:col,transmission:.92,thickness:1.4,roughness:.16,ior:1.45,iridescence:.5,clearcoat:1,attenuationColor:new T.Color(col),attenuationDistance:1.6,emissive:col,emissiveIntensity:.08});
+  const glass=(col:string)=>new T.MeshPhysicalMaterial({color:col,transmission:.84,thickness:1.4,roughness:.2,ior:1.45,iridescence:.35,clearcoat:1,attenuationColor:new T.Color(col),attenuationDistance:2.5,emissive:col,emissiveIntensity:.14});
   const mesh=(g:T.BufferGeometry,m:T.Material,x=0,y=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,0);return o};
   const shield=new T.Shape();shield.moveTo(0,.9);shield.lineTo(.75,.6);shield.quadraticCurveTo(.75,-.45,0,-.95);shield.quadraticCurveTo(-.75,-.45,-.75,.6);shield.closePath();
   const white=new T.MeshStandardMaterial({color:'#f6f4ef',metalness:.6,roughness:.25,emissive:'#f6f4ef',emissiveIntensity:.15});
@@ -109,16 +109,16 @@ const b=import.meta.env.BASE_URL;
   let scroll=0,mix=0,forced:boolean|null=null,base=1,age=0;
   const stage=el.querySelector<HTMLElement>('.stage')!,opening=document.querySelector('[data-opening]');
   const covered=()=>{if(!opening?.isConnected)return false;const c=getComputedStyle(opening);return c.display!=='none'&&c.visibility!=='hidden'&&c.opacity!=='0'};
-  const loose=[[-.72,.62,-1],[.55,.74,-3],[-.8,-.02,1],[.8,.08,.5],[-.45,.15,-4],[.42,.38,1]];
-  const arranged=[[-.67,.62,0],[.67,.62,-.5],[-.75,-.04,.4],[.75,-.04,-.3],[-.48,-.62,.2],[.48,-.62,-.2]];
+  const loose=[[-.48,.44,-.4],[.48,.48,-1],[-.52,-.02,.3],[.52,.04,0],[-.4,-.44,-.8],[.4,-.4,.3]];
+  const arranged=[[-.43,.44,0],[.43,.44,-.3],[-.5,-.02,.2],[.5,-.02,-.2],[-.38,-.43,.1],[.38,-.43,-.1]];
   const layout=()=>{
    const hh=Math.tan(cam.fov*Math.PI/360)*13,hw=hh*cam.aspect,narrow=cam.aspect<.9;
    items.forEach((it,i)=>{const a=i/6*Math.PI*2;
-    const from=new T.Vector3(loose[i][0]*hw*(narrow?.78:1),loose[i][1]*hh*.78,loose[i][2]);
-    const to=new T.Vector3(arranged[i][0]*hw*(narrow?.72:1),hh*.18+arranged[i][1]*hh*.58,arranged[i][2]);
+    const from=new T.Vector3(loose[i][0]*hw*(narrow?.72:1),loose[i][1]*hh*.72,loose[i][2]);
+    const to=new T.Vector3(arranged[i][0]*hw*(narrow?.68:1),hh*.12+arranged[i][1]*hh*.54,arranged[i][2]);
     it.home.lerpVectors(from,to,mix);
    });
-   base=narrow?.43:.7;key.position.set(0,hh*.25,0);key.scale.setScalar(narrow?.54:.82);
+   base=narrow?.58:.86;key.position.set(0,hh*.25,0);key.scale.setScalar(narrow?.62:.9);
   };
   const setDone=(v:boolean)=>{if(v===done)return;done=v;dip=1;el.classList.toggle('done',v);press.setAttribute('aria-pressed',String(v));press.textContent=v?'Shake it up':'Press Ctrl'};
   const toggle=()=>{forced=!done;setDone(forced);
