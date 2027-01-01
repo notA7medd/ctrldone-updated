@@ -1,0 +1,55 @@
+---
+const { project } = Astro.props;
+const contact = import.meta.env.BASE_URL + 'contact/?service=security';
+---
+<section id={project.id} aria-labelledby="duel-label" tabindex="-1">
+  <security-duel>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="security-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="security-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+    <div class="duel-head">
+      <h2 class="duel-label" id="duel-label">{project.service}</h2>
+      <a class="talk" aria-label="Discuss an assessment" href={contact}>Discuss an assessment<svg aria-hidden="true"><use href="#security-diagonal"/></svg></a>
+    </div>
+<div id="story" aria-label="Compare offensive and defensive security">
+<div class="stage">
+<div class="half red"><div class="frame"><div class="photo"></div><div class="photo"></div></div></div>
+<div class="half blue"><div class="frame"><div class="photo"></div><div class="photo"></div></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<section class="copy off">
+<div class="kicker"><i></i>Offensive security</div>
+<h3>Red <em>Team</em></h3>
+<div class="words"><p aria-hidden="false">The invoice is real. The bank account isn’t. We test whether one stolen login could redirect a supplier payment.</p>
+<p class="finding" aria-hidden="true"><b>Sample finding.</b> One person could change the bank details and approve the payment. The supplier would never see the money.</p></div>
+</section>
+<section class="copy def">
+<div class="kicker"><i></i>Defensive security</div>
+<h3>Blue <em>Team</em></h3>
+<div class="words"><p aria-hidden="false">Who can stop the transfer? We check who gets the warning and whether they can freeze the payment in time.</p>
+<p class="finding" aria-hidden="true"><b>Retest.</b> The same change put the payment on hold. Finance had to confirm the account with the supplier before releasing it.</p></div>
+</section>
+<div class="drag" role="slider" tabindex="0" aria-label="Compare Red Team and Blue Team" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"><div class="needle"></div>
+<div class="grip"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="m10 6-6 6 6 6m12-12 6 6-6 6"/></svg></div>
+</div>
+</div>
+<div class="strip">
+<button class="report-link" aria-haspopup="dialog">Sample report <svg><use href="#security-next"/></svg></button>
+<div class="ticks"></div>
+<button class="stop" type="button" aria-label="Pause animation"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button>
+</div>
+</div>
+<span class="sr-only">{project.name}</span>
+<dialog aria-labelledby="reportHeading">
+<button class="close" aria-label="Close report">×</button>
+<small>Sample report &nbsp; / &nbsp; Fictional case</small>
+<h3 id="reportHeading">Right invoice, wrong account</h3>
+<p>We used a test supplier and a fictional invoice. No money moved.</p>
+<strong>What we found</strong><p>One finance account could change the supplier’s bank details and approve the next payment. The approver saw the original invoice and the correct amount.</p>
+<strong>Why it mattered</strong><p>The payment would have gone to the new account. The company would still owe the supplier the full amount.</p>
+<strong>What changed</strong><p>Finance now holds payments after a bank change. A second person calls the supplier on a number already on file to confirm the details.</p>
+<strong>Retest</strong><p>We repeated the change. Finance received the alert, and the payment stayed on hold until the second person verified the account.</p>
+<a class="talk" href={contact}>Discuss an assessment<svg><use href="#security-diagonal"/></svg></a>
+</dialog>
+  </security-duel>
+</section>

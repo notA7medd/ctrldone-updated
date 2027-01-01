@@ -1,0 +1,59 @@
+---
+import CoffeePack from './CoffeePack.astro';
+import Emblem from './Emblem.astro';
+const {s,home=false}=Astro.props;
+const id=s.id;
+---
+<div class:list={['vignette','v-'+id,{'on-air':home&&id==='web'}]} aria-hidden="true">
+ <div class="set">
+ {id==='web'&&<>
+   <div class="shop-window paper">
+    <div class="win-bar"><span><i></i><i></i><i></i></span><b>Shop</b>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+    <div class="item-bg"><i></i></div>
+    <div class="item-caption"><span>Roasted coffee<small>Whole beans · 340 g</small></span><b>Buy now</b></div>
+   </div>
+    <CoffeePack/>
+   <div class="order-note paper"><i class="checkmark"></i>Order placed</div>
+   <svg class="buy-pointer" viewBox="0 0 48 48"><path fill="#191919" stroke="#fff" stroke-width="2.7" stroke-linejoin="round" d="m5 4 11 36 6-11 11 12 7-6-12-12 13-5Z"/></svg>
+ </>}
+ {id==='seo'&&<>
+   <div class="search-result paper">
+     <div class="blend"><CoffeePack small/></div>
+     <div><small>Independent café</small><strong>Roasted coffee</strong><span>In stock · Nearby</span></div>
+   </div>
+   <div class="query paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><b>coffee beans nearby</b></div>
+   <div class="rank"><Emblem id={id}/></div>
+   <div class="found"><i class="checkmark"></i>Order from search</div>
+ </>}
+ {id==='ai'&&<>
+  <div class="chat-request">Is my order ready?</div>
+  <div class="dispatch paper"><CoffeePack small/><div><small>Sample order</small><strong>Ready for pickup</strong></div><i class="checkmark"></i></div>
+   <div class="chat-answer paper"><b>Yes! Your coffee is ready for pickup.</b><span>We’re open until 7 pm.</span></div>
+  <div class="reply-mark"><Emblem id={id}/></div>
+ </>}
+ {id==='data'&&<>
+  <div class="supply paper">
+   <div class="stock-label"><div><small>Local café · Roasted coffee</small><strong>8 bags left</strong></div><CoffeePack small/></div>
+   <div class="stock-plot">{[8,6,4,2,0].map((n,i)=><div><i style={'--level:'+n+';--j:'+i}></i><b>{i===0?'Today':'+'+i+'d'}</b></div>)}</div>
+  </div>
+  <div class="forecast">4 days of stock</div>
+ </>}
+ {id==='security'&&<>
+   <div class="permission paper"><div class="staff-line"><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="8"/><path d="M5 35a15 13 0 0 1 30 0Z"/></svg><div><small>Staff access</small><strong>Barista</strong></div></div>
+   <div class="permit"><span>Update orders</span><i></i></div><div class="permit deny"><span>Export contacts</span><i></i></div></div>
+   <div class="lock-art"><Emblem id={id}/></div>
+ </>}
+ {id==='network'&&<>
+   <svg class="wire" viewBox="0 0 400 360" fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M60 205H340" stroke="var(--tone-ink)" stroke-dasharray="6 10"/>
+    <path d="M60 205V141Q60 98 103 98H297Q340 98 340 141V205" stroke="var(--tone-ink)" opacity=".18"/>
+    <path class="wire-backup" pathLength="1" d="M60 205V141Q60 98 103 98H297Q340 98 340 141V205" stroke="var(--tone-ink)" stroke-dasharray="1"/>
+   </svg>
+   <div class="node-cloud paper">Backup online</div>
+   {['Store','Counter'].map((name,i)=><div class={'branch paper b'+i}><svg viewBox="0 0 48 48" stroke="currentColor" fill="none" stroke-width="3.3" stroke-linejoin="round"><path d="M7 20v22h34V20M3 17l5-11h32l5 11q0 10-10 4-5 6-11 0-5 6-11 0Q3 26 3 17ZM17 41V30h14v11"/></svg>{name}</div>)}
+   <div class="broken">×</div>
+   <div class="sent paper"><i class="checkmark"></i>Sample order received</div>
+ </>}
+ </div>
+</div>

@@ -1,0 +1,9 @@
+---
+import ServiceBook from '../../components/ServiceBook.astro';
+import { sequence } from '../../data/stories.js';
+
+export function getStaticPaths() {
+  return sequence.map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+---
+<ServiceBook service={Astro.props.service}/>

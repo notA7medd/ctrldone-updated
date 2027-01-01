@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/api/lead",
+    "/refunds",
+    "/refunds/",
+    "/refunds/index.html",
+    "/refunds.html",
+    "/security.txt",
+    "/.well-known/security.txt"
+  ],
+  "exclude": []
+}

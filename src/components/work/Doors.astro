@@ -1,0 +1,56 @@
+---
+const { projects } = Astro.props;
+const [c,w,a,d,s]=projects;
+const b=import.meta.env.BASE_URL;
+const doors=[
+ [w,'web',b+'cases/focus-garnet.webp'],
+ [a,'ai',null],
+ [d,'data',null],
+ [c,'café',b+'cases/coffee-croissant.jpg'],
+ [s,'sec',b+'visuals/security/knights.png'],
+];
+---
+<header class="work-intro doors wrap">
+ <div class="stage">
+  <div class="backs" aria-hidden="true">
+   {doors.map(([p,k,img],i)=><div class:list={['back',k==='café'?'cafe':k,{on:i===0}]}>{img&&<img src={img} alt="" />}</div>)}
+  </div>
+  <div class="top">
+   <h1 aria-label="Inside the work."><span aria-hidden="true" class="cut-type">{[...'Inside the work.'].map(l=><i>{l===' '?'\u00a0':l}</i>)}</span></h1>
+   <button class="freeze" type="button" aria-label="Pause motion" title="Pause motion" aria-pressed="false"><span></span></button>
+  </div>
+  <nav aria-label="Jump to project">
+   {doors.map(([p])=>p.type==='security'
+     ? <button type="button" class="row jump-security" aria-controls={p.id}>{p.service}</button>
+     : <a class="row" href={'#'+p.id}>{p.service}</a>)}
+  </nav>
+  <p class="work-note">Illustrative concepts · Sample data · No client projects shown</p>
+ </div>
+</header>
+<style>
+ :global(#folio) .work-intro.doors{display:block;height:calc(100svh - 88px);min-height:600px;margin-block:0;padding-block:0 16px;box-sizing:border-box;text-align:start}
+ .stage{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(20px,4vw,56px);box-sizing:border-box;border-radius:28px;overflow:hidden;background:#08080a;color:#f4efe8}
+ .backs,.back,.back img{position:absolute;inset:0;width:100%;height:100%}
+ .back{opacity:0;filter:blur(30px);transform:scale(1.12);transition:opacity .7s,filter .9s,transform 1.4s cubic-bezier(.22,.8,.24,1)}
+ .back.on{opacity:1;filter:none;transform:none}
+ .back img{object-fit:cover}
+ .web{background:#3d0f19}.web img{object-fit:contain;object-position:80% 50%;padding:4% 0;box-sizing:border-box}
+ .ai{background:radial-gradient(circle at 75% 45%,#6d4cf0,#120c33 60%)}
+ .data{background:repeating-linear-gradient(90deg,#6fe3cf22 0 3px,transparent 3px 34px),radial-gradient(circle at 80% 90%,#c97a1f,#05201c 55%)}
+ .backs::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08080af0,#08080a99 45%,transparent 80%)}
+ .top,nav,.work-note{position:relative}
+ .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ :global(#folio) .doors h1{margin:0;font-size:clamp(1.3rem,2.2vw,2rem);font-weight:500;letter-spacing:0}
+ .cut-type i{display:inline-block;font-style:normal}
+ nav{display:flex;flex-direction:column}
+ :global(#folio) .doors .row{display:block;width:100%;padding:.06em 0;background:none;border:0;border-bottom:1px solid #ffffff24;color:#f4efe8;font:300 clamp(2.1rem,min(6.4vw,9svh),6.2rem)/1.2 var(--sans);letter-spacing:-.045em;text-align:start;cursor:pointer;transition:padding .5s,opacity .4s}
+ nav:hover .row{opacity:.35}
+ :global(#folio) .doors nav .row:is(:hover,:focus-visible){opacity:1;padding-inline-start:.35em}
+ :global(#folio) .doors .work-note{margin:0;font-size:.85rem;color:#cfc7bd}
+ @media(prefers-reduced-motion:reduce){.back,.row{transition:none!important;filter:none}}
+</style>
+<script>
+ const rows=[...document.querySelectorAll('.doors .row')],backs=[...document.querySelectorAll('.doors .back')];
+ const show=(i:number)=>backs.forEach((b,j)=>b.classList.toggle('on',i===j));
+ rows.forEach((r,i)=>['pointerenter','focus'].forEach(e=>r.addEventListener(e,()=>show(i))));
+</script>

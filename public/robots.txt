@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /motion-lab/
+
+Sitemap: https://ctrldone.net/sitemap.xml

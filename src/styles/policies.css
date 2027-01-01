@@ -1,0 +1,107 @@
+/* Keep the site navigation separate from the quieter policy links. */
+.site-footer .foot-policies {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px clamp(18px,2.5vw,44px);
+  position:relative; margin-top:30px; padding-top:20px;
+  padding-right:max(100px,var(--pad)); font-size:14px; color:#c6c6c1;
+}
+.foot-policies::before {
+  content:""; position:absolute; inset:0 var(--pad) auto; height:1px; background:#ffffff30;
+}
+.foot-policies a { padding-block:6px; transition:color .18s; }
+.foot-policies a:hover,.foot-policies [aria-current] { color:#a8cbcd; }
+.brief-privacy { max-width:56ch; color:#aeb9bb; font-size:15px; line-height:1.55; }
+.brief-sheet .send-state:empty { display:none; }
+#chat-panel .chat-note { font-size:12px; line-height:1.5; color:#aeb9bb; }
+.brief-privacy a,.chat-note a,.policy-action,.policy-copy a {
+  color:var(--ink); text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:.23em; font-weight:700;
+}
+.brief-privacy a:hover,.chat-note a:hover,.policy-action:hover,.policy-copy a:hover { color:#accecf; }
+.chat-note a { white-space:nowrap; }
+
+.policy {
+  --col-gap:clamp(36px,6vw,112px);
+  --measure:44rem;
+  max-width:calc(1430px + 2 * var(--pad));
+  padding-block:clamp(50px,6vw,106px) clamp(84px,9vw,155px);
+}
+.policy-head,.policy-body { display:grid; column-gap:var(--col-gap); }
+.policy-head {
+  grid-template-columns:1.32fr 1fr; align-items:end; padding-bottom:clamp(38px,4.7vw,78px);
+  border-bottom:1px solid #cdd1ce;
+}
+.policy-date,.policy-aside nav p {
+  font-size:14px; line-height:1.45; color:#515e61; font-weight:640; letter-spacing:-.015em;
+}
+.policy-date { margin-bottom:clamp(18px,2vw,30px); }
+.policy h1 {
+  font-size:clamp(54px,6.35vw,100px); line-height:1.01; letter-spacing:-.071em;
+  font-weight:680; text-wrap:balance; overflow-wrap:anywhere;
+}
+.policy h1 span { color:var(--flame); }
+.policy-lead {
+  max-width:38ch; font-size:clamp(21px,1.92vw,32px); line-height:1.36;
+  font-weight:570; letter-spacing:-.035em; text-wrap:pretty;
+}
+.policy-body {
+  grid-template-columns:minmax(215px,28%) minmax(0,var(--measure)); align-items:start;
+  padding-top:clamp(42px,4.6vw,72px);
+}
+.policy-aside { position:sticky; top:calc(var(--header-h) + 34px); }
+.policy-aside nav { display:grid; justify-items:start; }
+.policy-aside nav p { margin-bottom:14px; }
+.policy-aside nav a {
+  font-size:16px; font-weight:610; color:#3f484b; line-height:1.45;
+  letter-spacing:-.022em; padding-block:7px; transition:color .18s;
+}
+.policy-aside nav a:hover,.policy-aside nav a:focus-visible { color:#135660; }
+.policy-action { display:inline-block; margin-top:26px; font-size:16px; letter-spacing:-.02em; }
+.policy-copy section { scroll-margin-top:18px; }
+.policy-copy section + section {
+  margin-top:clamp(30px,3.2vw,52px); padding-top:clamp(30px,3.2vw,52px);
+  border-top:1px solid #cdd1ce;
+}
+.policy-copy h2 {
+  font-size:clamp(28px,2.45vw,40px); letter-spacing:-.046em; line-height:1.15;
+  font-weight:740; margin-bottom:20px; text-wrap:pretty;
+}
+.policy-copy section:target h2 { text-decoration:underline; text-decoration-color:var(--flame); text-decoration-thickness:2px; text-underline-offset:.18em; }
+.policy-copy p {
+  font-size:clamp(17px,1.27vw,20px); color:#34393a; line-height:1.7; letter-spacing:-.01em;
+  font-weight:450; text-wrap:pretty;
+}
+.policy-copy p + p { margin-top:1em; }
+.policy-copy a,.policy-copy button { margin-top:22px; font-size:16px; }
+.policy-copy a { display:inline-block; }
+.policy-copy button { background:var(--ink); border:none; color:white; padding:11px 21px; border-radius:2em; font-weight:660; }
+.policy-copy button:hover { background:#accecf; }
+.policy-copy #reset-result:not(:empty) { margin-top:12px; font-size:15px; }
+@media(max-height:580px) { .policy-aside { position:static; } }
+@media(max-width:900px) {
+  .policy-head { grid-template-columns:1fr; gap:22px; }
+  .policy h1 { font-size:clamp(42px,8.85vw,80px); }
+  .policy-lead { max-width:46ch; }
+  .policy-body { grid-template-columns: minmax(180px,29%) 1fr; }
+}
+@media(max-width:700px) {
+  .site-footer .foot-policies { padding-right:76px; margin-top:22px; gap:2px 20px; }
+  .foot-policies a { min-height:38px; }
+  .policy-head { padding-bottom:28px; }
+  .policy h1 { font-size:clamp(38px,12vw,72px); }
+  .policy-lead { font-size:20px; }
+  .policy-body { display:block; padding-top:22px; }
+  .policy-aside { position:static; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+  .policy-aside nav { display:none; }
+  .policy-action { margin:0; }
+  .policy-copy h2 { margin-bottom:14px; }
+  .policy-copy p { line-height:1.62; }
+}
+@media print {
+  .site-header,.site-footer,#chat-root,.policy-aside,.policy-copy button { display:none!important; }
+  .policy,.policy-head,.policy-body { display:block; padding:0; }
+  .policy h1 { font-size:32pt; margin-bottom:15pt; }
+  .policy-copy h2 { break-after:avoid-page; font-size:17pt; }
+  .policy p { font-size:11pt; }
+  .policy-head,.policy-copy section { padding-block:16pt; }
+  .policy-copy section+section { margin:0; padding-top:16pt; }
+}

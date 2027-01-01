@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import ProcessFilm from '../components/ProcessFilm.astro';
+import Arrow from '../components/Arrow.astro';
+import Cta from '../components/Cta.astro';
+import {projects} from '../data/work.js';
+import Scene from '../components/Scene.astro';
+import Emblem from '../components/Emblem.astro';
+import {stories,servicePath} from '../data/stories.js';
+const words=stories.map(s=>s.line);
+---
+<Base opening description="ctrldone (ControlDone) designs websites, builds AI tools and protects customer data. We help you turn searches into sales and automate bookings.">
+<div class="studio-home" data-studio>
+ <section class="intro-scene">
+  <div class="scene-surface" aria-hidden="true"></div>
+  <div class="hero-fx" data-hero-fx aria-hidden="true"></div>
+  <div class="wrap intro-layout">
+   <div class="message">
+    <p class="location">Digital studio in Cairo, Egypt</p>
+    <h1 class="kinetic" aria-label="We build websites, grow brands, build AI tools, secure systems, make data clear and link branches.">
+     {words.map((phrase,i)=><span aria-hidden="true" class:list={['phrase',{first:i===0}]}>{phrase.map(row=><span class="typeline">{row.split(' ').map((word)=><i>{word}</i>)}</span>)}</span>)}
+    </h1>
+    <div class="introtext">{stories.map(s=><p>{s.copy}</p>)}</div>
+    <div class="intro-links"><a class="roundlink" href="/work/">Explore projects<Arrow size={21}/></a><a class="linejump" href="#expertise">Our services<Arrow size={18}/></a></div>
+   </div>
+   <div class="artstage" data-pattern="hero" aria-hidden="true"><div class="hero-frames">{stories.map(s=><Scene s={s} home/>)}</div></div>
+   <button type="button" class="grid-invite" data-grid-trigger hidden aria-label="Send a pulse through the grid">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+     <g stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M4 7L25 4L28 24L7 28Z M4 7L17 14L25 4 M7 28L17 14L28 24"/></g>
+     <g fill="currentColor"><circle cx="4" cy="7" r="2.3"/><circle cx="25" cy="4" r="2.3"/><circle cx="28" cy="24" r="2.3"/><circle cx="7" cy="28" r="2.3"/></g>
+     <circle cx="17" cy="14" r="4.2" fill="var(--flame)"/>
+    </svg>
+    <span>Click or drag the grid</span><span>Tap or drag the grid</span>
+   </button>
+   <button type="button" class="stop-motion" aria-label="Pause motion" aria-pressed="false"><span></span></button>
+  </div>
+ </section>
+ <div class="studio-services">
+ <section class="wrap expertise" id="expertise">
+   <div class="left-rail"><h2 class="giant" data-surge>What we <em>do</em><span>.</span></h2><a href="/services/" class="linejump">All services</a></div>
+   <div class="mini-grid">{stories.map(s=><a class="mini" data-pattern={s.id} href={servicePath(s)}>
+    <div class="mini-top"><Emblem id={s.id}/></div>
+    <h3>{s.title}</h3><p>{s.sub}</p>
+   </a>)}</div>
+ </section>
+ </div>
+ <section class="store-feature">
+  <a href="/work/#begood" aria-label="Explore the supplement store concept" class="store-inner">
+   <div class="store-title"><span>Web design · Supplements</span><h2 data-surge>{projects[1].name}</h2><b>Explore the collection</b></div>
+   <div class="merch" aria-hidden="true">{projects[1].items.map(([name,file])=><span><img class={'jar jar-'+name.toLowerCase()} src={'/cases/'+file} alt="" loading="lazy"/></span>)}</div>
+  </a>
+ </section>
+</div>
+<ProcessFilm/>
+<Cta/>
+</Base>

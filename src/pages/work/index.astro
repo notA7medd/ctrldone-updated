@@ -1,0 +1,38 @@
+---
+import Cta from '../../components/Cta.astro';
+import Base from '../../layouts/Base.astro';
+import Emblem from '../../components/Emblem.astro';
+import Storefront from '../../components/work/Storefront.astro';
+import ContentWeek from '../../components/work/ContentWeek.astro';
+import Doors from '../../components/work/Doors.astro';
+import Steps from '../../components/work/Steps.astro';
+import NightShift from '../../components/work/NightShift.astro';
+import OrderRush from '../../components/work/OrderRush.astro';
+import SecurityDuel from '../../components/SecurityDuel.astro';
+import {projects} from '../../data/work.js';
+import '../../styles/folio.css';
+const pic=(n)=>import.meta.env.BASE_URL+'cases/'+(typeof n==='number'?n+'.webp':n);
+const [c,w,a,d,s]=projects;
+---
+<Base title="Work" description="Explore five illustrative project concepts, from a product store and automated bookings to order analytics and supplier payment security.">
+<link rel="stylesheet" href={import.meta.env.BASE_URL + 'visuals/security/duel.css?v=3'} />
+<script is:inline type="module" src={import.meta.env.BASE_URL + 'visuals/security/duel.js?v=3'}></script>
+<div id="folio">
+ <Steps/>
+ <Doors projects={projects}/>
+ <section id={w.id} class="chapter" aria-labelledby="supplement-title">
+  <Storefront project={w}/>
+ </section>
+ <section id={a.id} class="chapter" aria-labelledby="night-title">
+  <NightShift project={a}/>
+ </section>
+ <section id={d.id} class="chapter" aria-labelledby="chart-title">
+  <OrderRush project={d}/>
+ </section>
+ <section id={c.id} class="chapter" aria-labelledby="coffee-title">
+  <ContentWeek project={c}/>
+ </section>
+ <SecurityDuel project={s}/>
+</div>
+<Cta/>
+</Base>

@@ -1,0 +1,42 @@
+---
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const tracks=seq(9).map(i=>'M'+(920-i*24)+' '+(-305+i*75)+'H'+(490+i*12)+'l-108 '+(i<4?88:-88)+'H'+(197+Math.abs(i-4)*4));
+---
+<svg class="vault-seal" aria-hidden="true" viewBox="-350 -350 700 700" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#b8d8ff"/><stop offset=".45" stop-color="#6d9df9"/><stop offset="1" stop-color="#3146b2"/></linearGradient>
+  <linearGradient id="safe-face" x2="0" y2="1"><stop stop-color="#6e8bf7"/><stop offset="1" stop-color="#192884"/></linearGradient>
+  <linearGradient id="shield-glow" x2=".6" y2="1"><stop stop-color="#3263eb"/><stop offset="1" stop-color="#0e174b"/></linearGradient>
+  <linearGradient id="reader" x2="0" y2="1"><stop stop-color="#75d5ff" stop-opacity="0"/><stop offset="1" stop-color="#75d5ff" stop-opacity=".45"/></linearGradient>
+ </defs>
+ <g stroke="#97bbff">
+  {[1,-1].map(side=><g transform={'scale('+side+' 1)'}>{tracks.map((d,i)=><g>
+    <path d={d} stroke-opacity=".25" stroke-width="1.4"/>
+    <path class="packet" style={'--delay:-'+(i*1.22)+'s'} d={d} stroke="#b3dcff" stroke-dasharray="4 96" pathLength="100" stroke-width="2.5" />
+   </g>)}</g>)}
+  <g class="rotor">
+   <circle r="291" stroke-dasharray="2 13.24" stroke-width="10" opacity=".68"/>
+   <circle r="278" stroke-opacity=".45"/>
+   <circle r="266" stroke-dasharray="65 32 89 29 45 140 18" stroke-width="4" opacity=".7"/>
+   {seq(12).map(i=><path transform={'rotate('+i*30+')'} d="M0 -296v-22" stroke-width="3"/>)}
+  </g>
+  <g class="iris">
+   {seq(41).map(i=><ellipse rx="208" ry="254" transform={'rotate('+(i*180/41)+')'} opacity=".29" stroke-width=".85"/>)}
+  </g>
+  <circle r="194" stroke-width="2" fill="#152559" fill-opacity=".7"/>
+  <circle r="179" stroke-dasharray="1 9" stroke-width="3"/>
+ </g>
+ <g class="file-body">
+  <path d="M-119 51V-80Q-119-96-103-96H-40L-18-75H102Q119-75 119-58V63Q119 82 102 82H-101Q-119 82-119 51" fill="url(#glass)" stroke="#c4deff" stroke-width="2"/>
+  <g class="sheet-in">
+   <rect x="-85" y="-67" width="170" height="141" rx="10" fill="#e9f5ff"/>
+   <path d="M-64-46H9m-73 16h122m-122 15H44" stroke="#92aeed" stroke-width="6"/>
+  </g>
+  <path d="M-119-26Q-120-40-106-40H106Q122-40 120-26L110 72Q109 86 94 86H-95Q-109 86-110 72Z" fill="url(#safe-face)" stroke="#9cbfff" stroke-width="2.5"/>
+  <g class="guard-mark">
+   <path d="M0-20Q23 0 57 1V32Q56 81 0 108Q-56 81-57 32V1Q-23 0 0-20Z" fill="url(#shield-glow)" stroke="#b6deff" stroke-width="4"/>
+   <path class="guard-tick" d="m-23 41 17 17 32-37" stroke="white" stroke-width="10" pathLength="1"/>
+  </g>
+ </g>
+ <g class="scan-band"><rect x="-159" y="-62" width="318" height="62" fill="url(#reader)"/><path d="M-159 0H159" stroke="#def7ff" stroke-width="2.5"/></g>
+</svg>

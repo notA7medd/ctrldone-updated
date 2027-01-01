@@ -1,0 +1,14 @@
+---
+import { SITE } from '../config/site';
+// [text, accented]
+const lines = [[['CTRL', true], [' Your Vision.', false]], [['We’ll Get It ', false], ['DONE.', true]]];
+---
+<section class="closing" data-close>
+  <div class="wrap close-inner">
+   <h2 aria-label="CTRL Your Vision. We’ll Get It DONE."><span aria-hidden="true">{lines.map(line=><span>{line.map(([word,hot])=>Array.from(word).map(l=><i class:list={[{gap:l===' ',hot:hot||l==='.'}]}>{l===' '?'\u00a0':l}</i>))}</span>)}</span></h2>
+   <div class="close-actions">{SITE.bookingUrl && <a class="book" href={SITE.bookingUrl} target="_blank" rel="noopener">Book a call</a>}
+    <a class="roundlink" href="/contact/">Start a project</a>
+    <a class="linejump" href={'https://wa.me/'+SITE.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+   </div>
+  </div>
+</section>

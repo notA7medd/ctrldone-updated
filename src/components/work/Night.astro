@@ -1,0 +1,44 @@
+---
+const seq=(n)=>Array.from({length:n},(_,i)=>i);
+const wave=(i)=>.5+.5*Math.sin(i*12.7987+Math.cos(i*8.33)*4);
+---
+<div class="night-sky" aria-hidden="true">
+ <div class="evening"></div>
+ <div class="star-bed">
+  {seq(56).map(i=><i style={'left:'+wave(i)*98+'%;top:'+wave(i+113)*85+'%;--delay:-'+(wave(i+9)*7)+'s;--r:'+(i%5===0?'3':'1.5')+'px'}></i>)}
+ </div>
+ <div class="moonlight"><svg viewBox="0 0 110 110"><path d="M85 80A46 46 0 0 1 34 7a49 49 0 1 0 62 69Z" fill="#ffedbd"/></svg></div>
+ <svg class="skyline" viewBox="0 0 1600 280" fill="none" preserveAspectRatio="xMidYMax slice">
+  <g class="distant-town" fill="#514474" opacity=".62">
+   {seq(48).map(i=><g transform={'translate('+(i*36-40)+' '+(75+wave(i)*100)+')'}><path d="M0 220V0h38v220"/><path d="M4 0v-9h16v9"/>{seq(3).map(j=><path d={'M4 '+(12+10*j)+'h24'} stroke="#eac5ba" opacity={wave(i+j)*.55} stroke-width="4"/>)}</g>)}
+  </g>
+  <g class="town">
+   {seq(19).map(i=><g transform={'translate('+(i*94-100)+' '+(105+wave(i+9)*85)+')'}>
+    <rect width="96" height="185" fill={i%3===1?'#342d61':'#463365'}/>
+    <path d="M-2 2h101M10 -4h41" stroke="#292a55" stroke-width="5"/>
+    {i%4===1&&<path d="M58 0v-36m-8 8h21m-17 8h13" stroke="#292a55" stroke-width="2"/>}
+    {seq(12).map(j=><rect class:list={[{'lamp':(j*i+4*i+j)%7===0}]} style={'--delay:-'+wave(i+j)*9+'s'} x={9+(j%4)*22} y={15+Math.floor(j/4)*30} width="12" height="17" fill={wave(4*i+j)>.67?'#ffc886':'#24214b'} opacity={.4+wave(23*i+j)*.5}/>)}
+   </g>)}
+  </g>
+  <g class="street" fill="#151738">
+   <path d="M-5 265H1610V290H-5Z"/>
+   <g transform="translate(435 78)">
+    <rect x="-18" y="88" width="265" height="112" rx="4" fill="#211f44"/>
+    <rect x="-25" y="80" width="280" height="10" rx="3"/>
+    <path d="M-6 106h230v81H-6z" fill="#504571"/>
+    {seq(10).map(i=><path d={'M'+(3+22*i)+' 106v81'} stroke="#171739" stroke-width="4"/>)}
+    <rect x="38" y="31" width="150" height="168" fill="#27234e"/>
+    <path d="M31 28h164v9H31zM72 117h84v72H72z"/>
+    <rect x="79" y="125" width="70" height="62" fill="#534474"/>
+    <path d="M114 125v62" stroke="#171732" stroke-width="4"/>
+    <circle cx="114" cy="76" r="26" fill="#6d639b"/>
+    <path d="M114 62v28m-14-14h28" stroke="#ffe7b1" stroke-width="9" />
+   </g>
+   {[76,210,370,733,816,969,1250,1420,1580].map((x,i)=><g transform={'translate('+x+' 273) scale('+(wave(i)*.68+.72)+')'}>
+    <path d="M-4 0V-55H4V0M-28-52C-32-86-11-126 1-126S31-86 27-52Q21-27 0-29T-28-52"/>
+   </g>)}
+   {seq(8).map(i=><g transform={'translate('+(123+203*i)+' 264)'}><path d="M0 0v-70q0-10 10-10h9" stroke="#161539" stroke-width="4" fill="none"/><path d="M13-76l4-9h12l4 9Z" fill="#ffcd82"/><circle cx="23" cy="-76" r="22" fill="#ffaf70" opacity=".12"/></g>)}
+   <g class="night-car"><path d="M0 266v-14l22-3 12-14h32l16 14 20 4v13Z"/><rect x="93" y="255" width="9" height="4" fill="#ffeec9"/><rect x="0" y="254" width="7" height="4" fill="#fa7252"/><path d="m102 257 73-4v12h-73Z" fill="#ffd498" opacity=".14"/></g>
+  </g>
+ </svg>
+</div>

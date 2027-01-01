@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from './Cta.astro';
+import ServiceChapter from './ServiceChapter.astro';
+import Emblem from './Emblem.astro';
+import { sequence, servicePath } from '../data/stories.js';
+import { pageMeta } from '../config/seo';
+const { service } = Astro.props;
+const position = service ? sequence.findIndex(s => s.id === service.id) : sequence.length;
+const description = 'Follow a coffee order from search to pickup to see how ctrldone uses SEO, web development, AI automation, analytics, cybersecurity and cloud networks.';
+const overview = pageMeta('/services/', 'Services', description, false);
+const Heading = service ? 'h2' : 'h1';
+const Before = service ? 'template' : 'div';
+---
+<Base title={service?.title ?? 'Services'} description={service?.sub ?? description}>
+  <div class="services-book wrap" data-studio>
+    <Before>
+      <header class="chapter-head" data-path="/services/" data-title={overview.fullTitle} data-description={description}>
+        <div><p class="location">Services</p>
+          <Heading class="book-title" aria-label="One order. Six services."><span>One order.</span> <span>Six services<i>.</i></span></Heading>
+        </div>
+        <div class="intro-note">
+          <div class="picture-index">{sequence.map(s=><a href={servicePath(s)} aria-label={s.title}><Emblem id={s.id}/></a>)}</div>
+          <p>Follow a single coffee order from the first search to the pickup counter. See how all six services work together.</p>
+        </div>
+      </header>
+      {sequence.slice(0, position).map(s => <ServiceChapter s={s}/>)}
+    </Before>
+    {service && <ServiceChapter s={sequence[position]} entry/>}
+    {service && position < sequence.length - 1 && (
+      <template>
+        {sequence.slice(position + 1).map(s => <ServiceChapter s={s}/>)}
+      </template>
+    )}
+  </div>
+  <Cta/>
+</Base>

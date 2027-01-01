@@ -1,0 +1,86 @@
+---
+const { project } = Astro.props;
+const slots=[['2:30','2:30 pm'],['4:00','4:00 pm'],['5:15','5:15 pm']];
+const steps=['Reads the message','Checks the calendar','Books the visit','Sets the reminder'];
+---
+<div class="work-scene ai-scene">
+ <b class="clock" aria-hidden="true">23:47</b>
+ <div class="ai-wrap wrap">
+  <div class="work-copy">
+   <p class="job">{project.service} <span>{project.name}</span></p>
+   <h2 id="night-title">{project.headline}</h2>
+   <p class="narrative">{project.copy}</p>
+   <div class="slots" role="group" aria-label="Pick a time as the patient">
+    {slots.map(([v,l],i)=><button type="button" data-time={v} aria-pressed={i===1?'true':'false'}>{l}</button>)}
+   </div>
+  </div>
+  <night-shift data-step="4">
+   <div class="chat" aria-live="polite">
+    <p class="me">Any check-ups free on Thursday?</p>
+    <p class="bot">I have <span data-t>4:00</span> pm. Does that work?</p>
+    <p class="me">Perfect, thank you!</p>
+   </div>
+   <div class="day">
+    <h3>Thursday</h3>
+    <ul>
+     {['1:00','2:30','4:00','5:15'].map(t=><li data-slot={t} class:list={[{picked:t==='4:00'}]}><time>{t}</time><span>{t==='1:00'?'Taken':'Free'}</span></li>)}
+    </ul>
+   </div>
+   <ol class="steps">{steps.map(s=><li>{s}</li>)}</ol>
+  </night-shift>
+ </div>
+</div>
+<style>
+ .ai-scene{background:radial-gradient(90% 70% at 72% 45%,#33207a,transparent 70%),#07061a;color:#f7f5ff}
+ .clock{position:absolute;top:2svh;right:-.04em;font-size:clamp(8rem,27vw,27rem);line-height:.9;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:transparent;-webkit-text-stroke:1px #a995ff40;pointer-events:none}
+ .ai-wrap{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:70px}
+ .slots{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+ :global(#folio) .slots button{font:700 1rem var(--sans);color:inherit;background:transparent;border:1px solid #a995ff66;border-radius:99px;padding:12px 22px;cursor:pointer}
+ :global(#folio) .slots button[aria-pressed=true]{background:#d7ff6b;border-color:#d7ff6b;color:#111026}
+ :global(#folio) .slots button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ night-shift{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+ .chat,.day{border:1px solid #ffffff1f;border-radius:28px;background:#ffffff0b;padding:22px}
+ .chat{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:310px}
+ p,h3,ul,ol{margin:0}
+ .chat p{max-width:88%;padding:12px 17px;border-radius:20px;font-weight:650;line-height:1.4}
+ .me{align-self:flex-end;background:#f7f5ff;color:#17123a;border-end-end-radius:5px!important}
+ .bot{align-self:flex-start;background:#7656f5;border-end-start-radius:5px!important}
+ h3{font-size:1.4rem;margin-bottom:14px}
+ ul,ol{list-style:none;padding:0}
+ .day li{display:flex;justify-content:space-between;padding:14px;margin-top:8px;border-radius:14px;background:#ffffff0a;color:#bbb5d8;transition:background .4s,color .4s,transform .4s}
+ .steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+ .steps li{border-top:3px solid #ffffff22;padding-top:12px;font-weight:700;font-size:.95rem;color:#918bb0;transition:.35s}
+ .chat p,.day li.picked{transition:opacity .35s,transform .35s,background .4s}
+ night-shift[data-step="0"] .chat p,night-shift[data-step="1"] .chat p+p,night-shift[data-step="2"] .chat p+p+p{opacity:0;transform:translateY(14px)}
+ night-shift:is([data-step="3"],[data-step="4"]) .day li.picked{background:#d7ff6b;color:#111026;transform:scale(1.05);font-weight:800}
+ night-shift[data-step="2"] .day li.picked{box-shadow:inset 0 0 0 2px #d7ff6b}
+ night-shift[data-step="1"] li:nth-child(-n+1),night-shift[data-step="2"] .steps li:nth-child(-n+2),night-shift[data-step="3"] .steps li:nth-child(-n+3),night-shift[data-step="4"] .steps li{border-color:#d7ff6b;color:#fff}
+ @media(max-width:960px){.ai-wrap{grid-template-columns:1fr;gap:18px;padding-block:44px}.slots{margin-top:14px}}
+ @media(max-width:600px){night-shift{grid-template-columns:1.4fr 1fr;gap:8px}.chat,.day{padding:11px;border-radius:18px}.chat{min-height:220px;font-size:.82rem}.chat p{padding:8px 11px}.day{font-size:.82rem}.day li{padding:9px;flex-wrap:wrap}.steps li{font-size:.72rem}:global(#folio) .slots button{padding:9px 16px}}
+ @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+ const el=document.querySelector('night-shift') as HTMLElement|null;
+ if(el){
+  const scene=el.closest('.ai-scene')!,buttons=scene.querySelectorAll<HTMLButtonElement>('[data-time]');
+  let timers:number[]=[];
+  const run=()=>{
+   timers.forEach(clearTimeout);
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches||el.closest('.stopped')){el.dataset.step='4';return}
+   el.dataset.step='0';
+   timers=[1,2,3,4].map(n=>window.setTimeout(()=>el.dataset.step=String(n),n*750-500));
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+   const t=b.dataset.time!;
+   buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   el.querySelector('[data-t]')!.textContent=t;
+   el.querySelectorAll<HTMLElement>('[data-slot]').forEach(s=>{
+    const on=s.dataset.slot===t;s.classList.toggle('picked',on);
+    if(s.dataset.slot!=='1:00')s.querySelector('span')!.textContent=on?'Booked':'Free';
+   });
+   run();
+  }));
+  el.querySelector('.picked span')!.textContent='Booked';
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){run();o.disconnect()}},{threshold:.5}).observe(el);
+ }
+</script>

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { policies } from '../data/policies.js';
+
+export function getStaticPaths() {
+  return policies.map(doc => ({ params: { policy: doc.slug }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const updated = new Date(doc.updated).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+});
+const security = doc.slug === 'security';
+const address = security ? SITE.securityEmail : SITE.supportEmail;
+const email = 'mailto:' + address + '?subject=' + encodeURIComponent(doc.subject);
+---
+<Base title={doc.title} description={doc.description} progress>
+  <article class="wrap policy" data-studio>
+    <header class="policy-head">
+      <div>
+        <p class="policy-date">Updated <time datetime={doc.updated}>{updated}</time></p>
+        <h1>{doc.title}<span aria-hidden="true">.</span></h1>
+      </div>
+      <p class="policy-lead">{doc.lead}</p>
+    </header>
+    <div class="policy-body">
+      <aside class="policy-aside">
+        <nav aria-label="On this page">
+          <p>On this page</p>
+          {doc.sections.map(section => <a href={'#' + section.id}>{section.heading}</a>)}
+        </nav>
+        <!--email_off--><a class="policy-action" href={email} aria-label={security ? doc.action + ' at ' + address : undefined}>{security ? address : doc.action}</a><!--/email_off-->
+      </aside>
+      <div class="policy-copy">
+        {doc.sections.map(section => (
+          <section id={section.id} aria-labelledby={section.id + '-title'}>
+            <h2 id={section.id + '-title'}>{section.heading}</h2>
+            {section.paragraphs.map(text => <p>{text}</p>)}
+            {section.link && <a href={section.link.href}>{section.link.label}</a>}
+            {section.resetPosition && <>
+              <button type="button" hidden data-reset-ask>Reset Ask position</button>
+              <p id="reset-result" role="status"></p>
+            </>}
+          </section>
+        ))}
+      </div>
+    </div>
+  </article>
+</Base>

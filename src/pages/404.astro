@@ -1,0 +1,213 @@
+---
+import CtrlMark from '../components/CtrlMark.astro';
+const home = import.meta.env.BASE_URL;
+const four = 'M98 0H153V132H177V168H153V210H111V168H0V133ZM111 132V47L49 132Z';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#111315" />
+    <title>404 · Page not found | ctrldone</title>
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header><a class="logo" href={home} aria-label="ctrldone home"><CtrlMark /></a></header>
+    <main>
+      <div class="number">
+        <svg aria-hidden="true" viewBox="0 0 177 210"><path fill-rule="evenodd" d={four} /></svg>
+        <a class="socket" href={home} aria-label="Back home">
+          <div class="cap">
+            <div class="face">
+              <svg aria-hidden="true" viewBox="0 0 100 120">
+                <rect x="14" y="10" width="72" height="100" rx="36" stroke="currentColor" stroke-width="18" fill="none" />
+              </svg>
+            </div>
+          </div>
+          <svg aria-hidden="true" class="pointer" viewBox="0 0 48 54" fill="#f4f5f3" stroke="#fffdf8" stroke-width="3.2" stroke-linejoin="round">
+            <path d="M4 4L43 26L28 30L37 46L28 51L19 35L8 46Z" />
+          </svg>
+        </a>
+        <svg aria-hidden="true" viewBox="0 0 177 210"><path fill-rule="evenodd" d={four} /></svg>
+      </div>
+      <img class="sad" src="/mascot/full-body/crying.webp" alt="" width="224" height="192" />
+      <h1><span>404 · </span>Page not found<span class="dot">.</span></h1>
+      <a class="home" href={home}>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        Back home
+      </a>
+    </main>
+  </body>
+</html>
+
+<style>
+  @font-face {
+    font-family: Manrope;
+    src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  * { box-sizing: border-box }
+  body {
+    --sans: Manrope, Arial, sans-serif;
+    --flame: #78969a;
+    --ease: cubic-bezier(.2,.78,.22,1);
+    margin: 0;
+    font-family: var(--sans);
+    color: #f4f5f3;
+    background: #111315;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: absolute;
+    inset: clamp(18px, 3.5svh, 42px) 0 auto;
+    text-align: center;
+    z-index: 1;
+  }
+  a { color: inherit; text-decoration: none }
+  a:focus-visible { outline: 3px solid #b4cacc; outline-offset: 6px }
+  .logo { font-size: clamp(25px, 2.1vw, 34px) }
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 105px 0 50px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .number {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(78vw, 100svh, 980px);
+    aspect-ratio: 3;
+    user-select: none;
+  }
+  .number::before {
+    content: "";
+    position: absolute;
+    inset: -55% -30%;
+    z-index: -1;
+    background: radial-gradient(circle, #b7ccce35 1px, transparent 1.2px) center / 18px 18px;
+    mask-image: radial-gradient(ellipse, black 8%, transparent 70%);
+  }
+  .number > svg { width: 28%; fill: currentColor }
+  .socket {
+    position: relative;
+    width: 33%;
+    aspect-ratio: 1;
+    border-radius: 18%;
+    transform: rotate(-11deg);
+  }
+  .cap {
+    position: absolute;
+    inset: 3% 0 0;
+    border-radius: 18%;
+    background:
+      linear-gradient(90deg, #b1cdd1aa, transparent 10% 86%, #28444866),
+      conic-gradient(from 0deg at 50% 40%, #9fbec1 42deg, #48686d 56deg 122deg, #36545a 139deg 221deg, #58777b 236deg 302deg, #9fbec1 318deg);
+    box-shadow: inset 0 -3px 3px #29474ba0, inset 0 2px 2px #b3cbce,
+      0 2px 2px #4b130b66, 0 7px 8px -3px #48180466, 0 19px 22px -8px #62200647,
+      0 38px 58px -20px #78969a4f;
+  }
+  .face {
+    position: absolute;
+    inset: 2% 4.6% 12%;
+    display: grid;
+    place-items: center;
+    color: #fff9ed;
+    border-radius: 16%;
+    background: radial-gradient(ellipse at 48% 10%, #6a8b90, transparent 74%),
+      linear-gradient(155deg, #9cb8bb, #708e92 46%, #78969a);
+    box-shadow: inset 0 2px 3px #bfd2d4, inset 1px -2px 2px #334b4d3b, 0 1px 2px #2b494e80;
+  }
+  .face svg { width: 46%; filter: drop-shadow(0 1px 1px #8b1f0044) }
+  .pointer {
+    position: absolute;
+    width: 24%;
+    top: 76%;
+    left: 76%;
+    filter: drop-shadow(1px 5px 4px #360f0150);
+    transform-origin: 10% 10%;
+  }
+  h1 {
+    margin: clamp(40px, 7svh, 84px) 0 22px;
+    font-size: clamp(29px, 3.1vw, 52px);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: 1.15;
+  }
+  h1 span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .dot { color: var(--flame) }
+  .sad { width: clamp(150px, 24svh, 224px); height: auto; margin-top: 20px }
+  .sad + h1 { margin-top: 8px }
+  @media (max-height: 520px) { .sad { width: 96px; margin-top: 4px } }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 25px 0 21px;
+    min-height: 53px;
+    border-radius: 99px;
+    background: #f4f5f3;
+    color: #111315;
+    font-size: 16px;
+    font-weight: 680;
+    letter-spacing: -.025em;
+  }
+  @media (max-width: 600px) {
+    .number { width: 89vw }
+    .number::before { inset: -95% -25%; background-size: 14px 14px }
+    .pointer { width: 30%; left: 73% }
+    main { padding-bottom: 85px }
+    h1 { margin: 41px 0 19px }
+    .home { min-height: 50px }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    header { inset-block-start: 8px }
+    .number { width: min(58vw, 99svh) }
+    main { padding: 70px 0 14px }
+    h1 { margin: 22px 0 14px; font-size: 25px }
+    .home { min-height: 44px }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .number > svg { animation: reveal .64s var(--ease) both }
+    .socket { animation: land .88s var(--ease) both }
+    .pointer { animation: tap 1.65s var(--ease) backwards }
+    .cap { animation: press 1.65s var(--ease) }
+    .face { transition: transform .28s var(--ease) }
+    .pointer { transition: opacity .2s }
+    .socket:is(:hover,:focus-visible) .pointer { opacity: 0 }
+    .home svg { transition: transform .32s var(--ease) }
+    .home:is(:hover,:focus-visible) svg { transform: translateX(-4px) }
+    .socket:is(:hover,:focus-visible) .face,
+    main:has(.home:is(:hover,:focus-visible)) .face { transform: translateY(6%) }
+    .socket:active .face { transform: translateY(10%) }
+    @keyframes reveal { from { transform: translateY(14%); opacity: 0 } }
+    @keyframes land {
+      from { opacity: 0; transform: translateY(-54%) rotate(12deg) }
+      62% { opacity: 1; transform: translateY(3%) rotate(-14deg) }
+      82% { transform: translateY(-1%) rotate(-10deg) }
+    }
+    @keyframes tap {
+      0%, 35% { opacity: 0; transform: translate(98%,80%) rotate(14deg) }
+      58%, 68% { opacity: 1; transform: translate(-22%,-28%) }
+      72% { transform: translate(-22%,-12%) scale(.85) }
+      82% { transform: translate(-22%,-33%) }
+    }
+    @keyframes press {
+      0%, 68%, 100% { transform: none }
+      72% { transform: translateY(4%) scaleY(.96) }
+      82% { transform: translateY(-1.4%) }
+    }
+  }
+</style>

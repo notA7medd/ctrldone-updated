@@ -1,0 +1,19 @@
+---
+import Scene from './Scene.astro';
+import Emblem from './Emblem.astro';
+import { sequence, servicePath } from '../data/stories.js';
+import { brand } from '../config/domain.mjs';
+const { s, entry = false } = Astro.props;
+const Label = entry ? 'h1' : 'div';
+---
+<article class:list={['story-pair',{'art-first':sequence.indexOf(s)%2===0}]}
+  id={s.id} data-entry={entry || undefined}
+  data-path={servicePath(s)} data-title={brand+' | '+s.title} data-description={s.sub}>
+  <div class="story-copy">
+    <Label class="discipline"><Emblem id={s.id}/>{s.title}</Label>
+    <h2>{s.headline}</h2>
+    <p>{s.detail}</p>
+    <a class="linejump" href={'/contact/?service='+s.id}>{s.action}</a>
+  </div>
+  <div class="playfield" data-pattern={s.id}><Scene s={s}/></div>
+</article>

@@ -1,0 +1,31 @@
+---
+const steps=[
+ ['Show us the snag.', 'A clinic misses calls after closing. We follow one patient’s booking from that first call to the front desk.'],
+ ['Choose the first fix.', 'Start with a booking link and a reminder. Agree on the price, the delivery date and what can wait.'],
+ ['Try it on your phone.', 'Pick a time, reschedule it, then try booking the same slot twice. Your team tests the flow before patients see it.'],
+ ['Take the controls.', 'We go live together. Reception gets the logins and a walkthrough of how to change hours and manage bookings.']
+];
+---
+<section class="method wrap" data-method aria-labelledby="method-title">
+ <div class="method-rail">
+  <h2 id="method-title" class="giant" data-surge aria-label="How we work"><i>How</i> <i>we</i> <i>work</i><span>.</span></h2>
+  <div class="model" aria-hidden="true">
+   <div class="model-light"></div>
+   <div class="ticket">
+    <div class="ticket-line"><strong>Dental clinic</strong><span class="pulse-mark"></span></div>
+    <div class="states">
+     <div class="sheet active">
+      <span class="whentext">After hours · 7:32 pm</span>
+      <strong>Missed call</strong>
+      <div class="wave">{Array.from({length:38},(_,i)=><i style={'--i:'+i+';--bar:'+Math.round(16+70*Math.pow(Math.cos(i*.57)*Math.sin(i*.22),2))+'%'}></i>)}</div>
+     </div>
+     <div class="sheet"><span class="whentext">Booking flow</span><div class="planline">{['Choose a time','Confirm booking','Send reminder'].map(t=><b><i></i>{t}</b>)}</div></div>
+     <div class="sheet"><span class="whentext">Thursday · Available times</span><strong>Book a check-up</strong><div class="slots"><b>2:30</b><b>4:00</b><b>5:30</b></div></div>
+     <div class="sheet"><div class="confirmed"></div><strong>Booking confirmed</strong><span class="whentext">Thursday at 4 pm · Reminder set</span></div>
+    </div>
+   </div>
+   <div class="method-track"><i></i></div>
+  </div>
+ </div>
+ <ol class="chapters">{steps.map(([heading,copy],i)=><li class:list={[{current:i===0}]}><div><h3>{heading}</h3><p>{copy}</p></div></li>)}</ol>
+</section>

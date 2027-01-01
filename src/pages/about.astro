@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import CtrlMark from '../components/CtrlMark.astro';
+import Cta from '../components/Cta.astro';
+import Slogan from '../components/Slogan.astro';
+---
+<Base title="About" description="At ctrldone, the same team that designs your booking site sets staff permissions and checks who can see each customer’s details.">
+<div class="about-book" data-studio>
+ <header class="cairo chapter-head">
+  <div class="nile-film">
+   <div class="nile-shot" aria-hidden="true">
+    <picture>
+     <source media="(max-width: 740px)" srcset="/visuals/nile-small.webp" />
+     <img src="/visuals/nile.webp" alt="" fetchpriority="high" width="1680" height="840"/>
+    </picture>
+    <video data-wide="/visuals/nile.mp4" data-mobile="/visuals/nile-small.mp4" muted loop playsinline preload="none" disablepictureinpicture></video>
+   </div>
+   <button type="button" class="film-switch" hidden aria-label="Play Cairo film" data-playing="false"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="wrap">
+   <p class="location">ctrldone · Cairo, Egypt <span class="cairo-time"></span></p>
+   <h1 class="book-title" aria-label="Hello from Cairo."><span>Hello from</span> <span>Cairo<i>.</i></span></h1>
+  </div>
+ </header>
+ <div class="wrap">
+  <section class="our-team">
+   <h2 class="giant" data-surge aria-label="We’re ctrldone.">We’re <CtrlMark /></h2>
+   <div><p><Slogan /></p><p class="place-note">We write it ctrldone and say it “Control Done”. We design your booking page, connect it to your calendar and give staff access to the details they need.</p></div>
+  </section>
+  <section class="team-copy">
+   <div class="sketch" aria-hidden="true">
+    <div class="prompt-a">“Can we run more ads?”</div>
+    <div class="prompt-b">“Where do shoppers leave?”</div>
+    <div class="drop-off"><span>Product</span><b></b><span>Cart</span><b></b><span>Payment</span><svg viewBox="0 0 140 75"><path d="M121 15C71-8 5 17 8 42S142 79 131 29Q127 9 80 6" fill="none" stroke="#52777b" stroke-linecap="round" stroke-width="4"/></svg></div>
+   </div>
+   <div class="team-text">
+    <h2>Where did the sale go<span>?</span></h2>
+    <p>The ads bring people in. They add a product to their cart, then leave at payment. Our first move is to try buying it on a phone.</p>
+    <p>If delivery costs come as a surprise, we show them earlier. We check how many shoppers finish the order before you spend another pound on ads.</p>
+   </div>
+  </section>
+  <section class="files">
+    <div class="files-copy">
+     <h2>What you keep<span>.</span></h2>
+     <p>You get the source files, control of your accounts and a guide your team can actually use. We walk you through everyday changes, from updating a price to adding a new colleague.</p>
+     <p>Need us after launch? We agree on support and cost up front.</p>
+     <a class="linejump" href="/services/">See our services</a>
+    </div>
+    <div class="folder" aria-hidden="true"><div class="file-stack">
+      {['Project files','Account access','Team guide'].map((t,i)=><div class="studio-sheet" style={'--i:'+i}><span>{t}</span><i></i><i></i><i></i></div>)}
+      <div class="folder-cover">ctrldone<span>.</span></div>
+    </div></div>
+  </section>
+ </div>
+</div>
+<Cta/>
+</Base>

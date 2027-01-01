@@ -1,0 +1,37 @@
+---
+const { id } = Astro.props;
+---
+<svg class={'emblem em-' + id} viewBox="0 0 32 32" fill="none"
+  stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"
+  stroke-linecap="round" aria-hidden="true" focusable="false">
+  <g class="em-glyph">
+  {id === 'web' && <>
+    <rect x="3" y="5" width="26" height="22" rx="3.5" />
+    <path d="M3 11h26M7.5 8h.1m3.4 0h.1" />
+    <path class="detail" d="m12 16-3.5 3 3.5 3m8-6 3.5 3-3.5 3m-3-7-2 8" />
+  </>}
+  {id === 'seo' && <>
+    <path d="M17.5 4.6A12.3 12.3 0 1 0 27.4 14.5M16 10.4a6.7 6.7 0 1 0 5.6 5.6" />
+    <path class="detail" d="m15.5 16.5 8-8M22 10V6.5L27 2v3h3l-4.5 5Z" />
+  </>}
+  {id === 'ai' && <>
+    <path d="M15 5H9a6 6 0 0 0-6 6v7a6 6 0 0 0 5 5.9V29l6.5-5H22a6 6 0 0 0 6-6v-2M9 13h5m-5 5h11"/>
+    <path class="detail" d="M23.5 2c.9 4.6 2 5.7 6.5 6.5-4.5.8-5.6 1.9-6.5 6.5-.8-4.6-1.9-5.7-6.5-6.5 4.6-.8 5.7-1.9 6.5-6.5Z" />
+  </>}
+  {id === 'data' && <>
+    <path d="M14 4.5a12 12 0 1 0 13.5 13.6H14Z" />
+    <path class="detail" d="M18 2.8V14h11.2A12 12 0 0 0 18 2.8Z" />
+  </>}
+  {id === 'security' && <>
+    <path d="M16 2.8 27 7v7.2c0 7.5-4.8 12-11 15-6.2-3-11-7.5-11-15V7Z" />
+    <path class="detail" pathLength="1" d="m10.8 15.7 3.4 3.4 7-7" />
+  </>}
+  {id === 'network' && <>
+    <path d="M9 18a6 6 0 1 1 .4-12 8.2 8.2 0 0 1 15.2 2.6A4.8 4.8 0 0 1 24.2 18H9Z" />
+    <g class="detail">
+      <path d="M16 18v5M6 25v-2h20v2M16 23v2" />
+      <circle cx="6" cy="27" r="1.8" /><circle cx="16" cy="27" r="1.8" /><circle cx="26" cy="27" r="1.8" />
+    </g>
+  </>}
+  </g>
+</svg>

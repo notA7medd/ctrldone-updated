@@ -1,0 +1,55 @@
+/* Mascot layers, outside in: .chat-launcher (position) > .ask-face (charge + physics squash)
+   > .m-lean (weight, JS) > .m-idle (breathing, CSS) > .m-img (crossfade). */
+.m-lean,.m-idle,.m-img{display:block;width:100%;height:100%;pointer-events:none}
+.m-lean{transform-origin:50% 65%}
+.m-img{position:relative}
+.m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 0s .16s}
+.m-img img.is-on{opacity:1;z-index:1;transition:opacity .16s}
+.m-img.is-snap img{transition:none}
+.chat-launcher .ask-face .m-img img{width:100%;height:100%}
+.chat-launcher .ask-face .m-lean{width:82%;height:82%;flex:none}
+.chat-head .chat-mark .m-img img{width:100%;height:100%}
+.chat-head .chat-mark .m-img{width:40px;height:40px}
+
+.chat-launcher .m-idle{animation:m-breathe 4.2s ease-in-out infinite}
+.chat-launcher .m-img{animation:m-peek 13s ease-in-out 5s infinite}
+@keyframes m-breathe{50%{transform:translateY(-1.5px) scale(1.012)}}
+@keyframes m-peek{0%,68%,100%{rotate:0deg}74%,82%{rotate:-5deg}90%{rotate:1deg}}
+/* Holding still, asleep, hidden or covered by the chat: no idle motion. */
+.chat-launcher.dragging .m-idle,.chat-launcher.dragging .m-img,.chat-launcher.is-flight .m-img{animation:none}
+.chat-open .chat-launcher .m-idle,.chat-open .chat-launcher .m-img,.menu-open .chat-launcher .m-idle,.m-paused .m-idle,.m-paused .m-img,.m-paused .m-stage *{animation-play-state:paused!important}
+#chat-root[data-mood="sleepy"] .chat-launcher .m-idle{animation-duration:6.5s}
+
+/* Full-body welcome. It lives at the top of the message list, so it scrolls away with the conversation. */
+.m-stage{flex:none;display:flex;justify-content:center;height:108px;margin:-8px 0 -2px;border-bottom:1px solid #d8d8d8}
+.m-poke{width:126px;height:108px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;touch-action:manipulation}
+.m-poke .m-img{transform-origin:50% 96%}
+.chat-open .m-poke{animation:m-enter .7s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.chat-open .m-poke .m-img{animation:m-wave .9s ease-in-out .95s 1,m-breathe 4.2s ease-in-out 2s infinite}
+.chat-open .m-stage.is-hop .m-img{animation:m-hop .5s ease-out 1}
+@keyframes m-enter{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes m-wave{25%{rotate:-6deg}55%{rotate:5deg}80%{rotate:-2deg}}
+@keyframes m-hop{30%{transform:translateY(-9px) scale(.97,1.04)}65%{transform:scale(1.04,.96)}}
+
+@media(max-height:620px){.m-stage,.m-poke{height:80px}.m-poke{width:94px}}
+@media(max-height:520px){.chat-panel .m-stage{display:none}}
+@media(prefers-reduced-motion:reduce){.m-lean{transform:none!important}.m-img,.m-idle,.m-poke{animation:none!important}}
+/* Short phones: give the welcome message its room back. */
+@media(max-width:640px) and (max-height:740px){
+  .chat-panel .chat-chips{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0 12px 10px}
+  .chat-panel .chat-chips button{flex:none;padding:0 10px}
+  .chat-panel .chat-msgs{padding-block:12px}
+  .m-stage,.m-poke{height:72px}.m-poke{width:84px}
+}
+
+/* Floating launcher: the head alone, with no circle, ring or border. The button keeps its size. */
+body .chat-launcher.chat-launcher .ask-face{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.chat-launcher.chat-launcher::before{content:none}
+.chat-launcher .ask-face .m-lean{width:112%;height:112%}
+.chat-launcher .ask-face .m-img img{filter:drop-shadow(0 4px 5px #0005)}
+.chat-launcher.chat-launcher:focus-visible{outline:3px solid #2b8fb8;outline-offset:4px}
+
+/* Chat header and message avatars: the head alone too, same art as the launcher. */
+body .chat-head .chat-mark.chat-mark{background:none;border:0;border-radius:0;overflow:visible}
+.chat-head .chat-mark .m-img{width:48px;height:48px;flex:none}
+.chat-panel .chat-msgs .msg.bot::before{border-radius:0;background:url('/mascot/heads/neutral.webp') center/contain no-repeat;width:32px;height:32px;left:-38px}

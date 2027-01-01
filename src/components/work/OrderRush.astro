@@ -1,0 +1,97 @@
+---
+const { project } = Astro.props;
+---
+<div class="work-scene rush-scene">
+ <order-rush data-values={JSON.stringify(project.values)} data-year={project.year}>
+  <canvas aria-hidden="true"></canvas>
+  <div class="top wrap">
+   <div class="work-copy">
+    <p class="job">{project.name} <span>Data analytics</span></p>
+    <h2 id="chart-title">{project.headline}</h2>
+    <p class="narrative">{project.copy}</p>
+    <div class="rush-tabs" role="group" aria-label="Order metric">{project.metrics.map((m,i)=><button type="button" aria-pressed={i===0?'true':'false'}>{m}</button>)}</div>
+   </div>
+   <p class="total" aria-live="polite"><b></b><span></span></p>
+  </div>
+  <div class="months wrap" role="group" aria-label="Month">{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map(m=><button type="button">{m}</button>)}</div>
+  <small class="wrap">Fictional sample data · {project.year}</small>
+ </order-rush>
+</div>
+<style>
+ .rush-scene{background:#03100f;color:#effffb}
+ order-rush{position:relative;display:flex;flex-direction:column;width:100%;height:100%;min-height:max(630px,100svh);padding-block:clamp(32px,7svh,80px) 24px;box-sizing:border-box}
+ canvas{position:absolute;inset:0;width:100%;height:100%}
+ .top{position:relative;display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+ .work-copy{max-width:640px}
+ .rush-tabs{margin-top:22px}
+ .total{margin:0;text-align:end}
+ .total b{display:block;font-size:clamp(3.4rem,11vw,11rem);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#ffb347}
+ .total span{font-weight:700;font-size:1.15rem}
+ .months{position:relative;margin-top:auto;display:grid;grid-template-columns:repeat(12,1fr)}
+ small{position:relative;margin-top:10px;color:#8eb5ad}
+ :global(#folio) order-rush button{font:700 .95rem var(--sans);color:#b7d8d1;background:transparent;border:0;cursor:pointer}
+ :global(#folio) .rush-tabs button{border:1px solid #6fe3cf55;border-radius:99px;padding:10px 18px;margin:0 8px 8px 0}
+ :global(#folio) .months button{padding:12px 0;border-top:2px solid #6fe3cf33}
+ :global(#folio) order-rush button[aria-pressed=true]{background:#ffb347;color:#1b1002;border-color:#ffb347}
+ :global(#folio) order-rush button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ @media(max-width:780px){.top{flex-direction:column;gap:8px}.total{text-align:start}.total b{font-size:3.6rem}:global(#folio) .months button{font-size:.66rem}:global(#folio) .rush-tabs button{padding:8px 13px}}
+</style>
+<script>
+ const el=document.querySelector('order-rush') as HTMLElement|null;
+ if(el){
+  const values:number[][]=JSON.parse(el.dataset.values!),year=el.dataset.year!;
+  const canvas=el.querySelector('canvas')!,ctx=canvas.getContext('2d')!;
+  const tabs=[...el.querySelectorAll<HTMLButtonElement>('.rush-tabs button')],months=[...el.querySelectorAll<HTMLButtonElement>('.months button')];
+  const big=el.querySelector('.total b')!,label=el.querySelector('.total span')!,row=el.querySelector('.months') as HTMLElement,top=el.querySelector('.top') as HTMLElement;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  let metric=0,spot=10,W=0,H=0,raf=0,seen=false,t=0;
+  const dots=Array.from({length:innerWidth<700?1800:5200},()=>({x:Math.random(),y:Math.random(),tx:0,ty:0,m:0,on:false,p:Math.random()*6.28,s:.02+Math.random()*.05}));
+  // Each metric shares one scale with Orders, so smaller series look smaller.
+  const peak=Math.max(...values[0]);
+  function layout(){
+   const series=values[metric],total=series.reduce((a,b)=>a+b,0),all=values[0].reduce((a,b)=>a+b,0);
+   const active=Math.max(12,Math.round(dots.length*total/all));
+   const host=el!.getBoundingClientRect(),box=row.getBoundingClientRect(),first=months[0].getBoundingClientRect();
+   const base=box.top-host.top-8,ceil=(W>780?big.parentElement!:top).getBoundingClientRect().bottom-host.top+20,room=Math.max(110,Math.min(430,base-ceil)),col=first.width;
+   let i=0;
+   series.forEach((v,m)=>{
+    const n=Math.round(active*v/total),h=room*v/peak,per=Math.max(1,Math.ceil(n/Math.max(1,h/6)));
+    for(let k=0;k<n&&i<dots.length;k++,i++){
+     const d=dots[i];d.on=true;d.m=m;
+     d.tx=(first.left-host.left+col*m+col*.14+(k%per+Math.random()*.6)*(col*.72/per))/W;
+     d.ty=(base-(Math.floor(k/per)+Math.random()*.6)*(h/Math.ceil(n/per)))/H;
+    }
+   });
+   for(;i<dots.length;i++){const d=dots[i];d.on=false;d.tx=Math.random();d.ty=Math.random()}
+   show(spot);
+  }
+  function show(m:number){
+   spot=m;
+   big.textContent=values[metric][m].toLocaleString('en-US');
+   label.textContent=`${tabs[metric].textContent}, ${names[m]} ${year}`;
+   months.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===m)));
+   wake();
+  }
+  function frame(){
+   raf=0;
+   const still=calm.matches||!!el!.closest('.stopped');
+   t+=.016;ctx.clearRect(0,0,W,H);
+   for(const d of dots){
+    const k=still?1:d.s;d.x+=(d.tx-d.x)*k;d.y+=(d.ty-d.y)*k;
+    const hot=d.on&&d.m===spot,w=still?0:Math.sin(t*2+d.p)*1.2;
+    ctx.fillStyle=!d.on?'#6fe3cf22':hot?'#ffb347':'#6fe3cf99';
+    const s=hot?3.2:2.2;ctx.fillRect(d.x*W+w,d.y*H+w,s,s);
+   }
+   if(seen&&!still&&!document.hidden)wake();
+  }
+  function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>{metric=i;tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));layout()}));
+  months.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('pointerenter',()=>show(i))});
+  new ResizeObserver(()=>{
+   const r=Math.min(devicePixelRatio||1,1.5);W=el.clientWidth;H=el.clientHeight;
+   canvas.width=W*r;canvas.height=H*r;ctx.setTransform(r,0,0,r,0,0);layout();
+  }).observe(el);
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(el);
+ }
+</script>

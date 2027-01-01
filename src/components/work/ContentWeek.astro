@@ -1,0 +1,88 @@
+---
+const { project } = Astro.props;
+const pic=(n)=>import.meta.env.BASE_URL+'cases/'+(typeof n==='number'?n+'.webp':n);
+const shots=[[3,'The pastry'],[1,'The coffee'],[0,'The room'],[4,'The detail']];
+---
+<div class="work-scene week-scene">
+ <content-week>
+  {shots.map(([n],i)=><img class:list={['full',{on:i===0}]} src={pic(project.images[n])} alt={project.alt[n]} loading="lazy"/>)}
+  <div class="fx" aria-hidden="true">
+   <div class="search"><b>coffee near me</b></div>
+   <div class="result top"><i></i><span>Your café<small>Open now · Fresh pastries</small></span></div>
+   <div class="result"><i></i><span></span></div>
+   <div class="result"><i></i><span></span></div>
+   <em>SEO illustration</em>
+  </div>
+  <div class="social" aria-hidden="true">
+   <img src={pic(project.images[1])} alt="" loading="lazy"/>
+   <p><b>Your café</b>Fresh roast, first cup.</p>
+   {[0,1,2,3,4].map(i=><span style={'--n:'+i}>♥</span>)}
+  </div>
+  <div class="keys" aria-hidden="true"><div>{[0,1].map(()=><span>coffee near me ✦ fresh croissants ✦ breakfast spot ✦ quiet café to work ✦ </span>)}</div></div>
+  <div class="over wrap">
+   <div class="work-copy">
+    <p class="job">{project.service} <span>{project.location}</span></p>
+    <h2 id="coffee-title">{project.name}</h2>
+    <p class="narrative">{project.copy}</p>
+   </div>
+   <div class="picks" role="group" aria-label="Choose a photo">
+    {shots.map(([n,label],i)=><button type="button" aria-pressed={i===0?'true':'false'}><img src={pic(project.images[n])} alt="" loading="lazy"/><span>{label}</span></button>)}
+   </div>
+  </div>
+ </content-week>
+</div>
+<style>
+ .week-scene{background:#14100d;color:#f6efe6}
+ content-week{display:block;position:relative;width:100%;height:max(630px,100svh);overflow:hidden}
+ .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 6s ease-out}
+ .full.on{opacity:1;transform:none}
+ content-week::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#14100df2 0,#14100db8 40%,#14100d10 75%),linear-gradient(0deg,#14100de6,transparent 45%)}
+ .over{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-block:clamp(32px,9svh,100px) 32px;box-sizing:border-box}
+ .work-copy{max-width:600px}
+ .picks{display:flex;gap:14px}
+ :global(#folio) .picks button{width:150px;padding:0 0 4px;background:none;border:0;border-bottom:3px solid #ffffff30;color:#d9cec2;font:700 .95rem var(--sans);text-align:start;cursor:pointer}
+ :global(#folio) .picks button[aria-pressed=true]{border-color:#e8c48f;color:#fff}
+ :global(#folio) .picks button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+ .picks img{display:block;width:100%;height:92px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+ @media(max-width:780px){content-week::after{background:linear-gradient(180deg,#14100df2 0,#14100da6 48%,#14100d20 70%,#14100de6)}.picks{gap:8px}:global(#folio) .picks button{flex:1;width:auto;min-width:0;font-size:.78rem}.picks img{height:62px}}
+ @media(prefers-reduced-motion:reduce){.full{transition:none;transform:none}}
+
+ .fx{position:absolute;z-index:1;right:7%;top:14%;width:min(380px,32vw);display:flex;flex-direction:column;gap:12px}
+ .search,.result{border-radius:20px;background:#ffffff1f;border:1px solid #ffffff3d;backdrop-filter:blur(18px);padding:16px 20px;box-shadow:0 20px 50px #0006;animation:rise 7s cubic-bezier(.2,.9,.2,1) infinite both}
+ .search{border-radius:99px}
+ .search b{display:block;width:max-content;overflow:hidden;white-space:nowrap;border-right:2px solid #e8c48f;animation:type 7s steps(14) infinite both}
+ .result{display:flex;gap:14px;align-items:center;animation-delay:.5s}
+ .result i{width:42px;height:42px;border-radius:12px;background:#ffffff33}
+ .result span{flex:1;height:12px;border-radius:9px;background:#ffffff33}
+ .result.top{background:#e8c48fe6;color:#24170c;animation-delay:.3s}
+ .result.top i{background:#24170c}
+ .result.top span{height:auto;background:none;font-weight:800}
+ .result small{display:block;font-weight:600}
+ .result:nth-child(3){animation-delay:.6s}.result:nth-child(4){animation-delay:.8s}
+ .fx em{font-size:.8rem;font-style:normal;text-align:end}
+ @keyframes rise{0%{opacity:0;transform:translateY(60px);filter:blur(14px)}14%,88%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-30px);filter:blur(10px)}}
+ @keyframes type{0%{width:0}30%,100%{width:13ch}}
+ @media(max-width:780px){.fx{display:none}}
+ @media(prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+
+ .social{position:absolute;z-index:2;right:33%;bottom:15%;width:200px;padding:10px;border-radius:22px;background:#f6efe6;color:#24170c;rotate:-6deg;box-shadow:0 30px 60px #0009;animation:float 6s ease-in-out infinite alternate}
+ .social img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+ .social p{margin:8px 4px 2px;font-size:.85rem;line-height:1.3}
+ .social b{display:block}
+ .social span{position:absolute;right:calc(var(--n) * 9px);bottom:50px;color:#ff6b7d;font-size:1.6rem;opacity:0;animation:heart 3s ease-out infinite;animation-delay:calc(var(--n) * .55s)}
+ .keys{position:absolute;z-index:2;left:52%;right:0;bottom:4%;overflow:hidden;white-space:nowrap;font-size:1.5rem;font-weight:750;color:#e8c48f;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
+ .keys div{display:flex;width:max-content;animation:keys 24s linear infinite}
+ .keys span{padding-inline-end:.4em}
+ @keyframes float{to{translate:0 -22px;rotate:-2deg}}
+ @keyframes heart{15%{opacity:1}100%{opacity:0;translate:20px -170px;scale:1.5}}
+ @keyframes keys{to{translate:-50% 0}}
+ @media(max-width:780px){.social,.keys{display:none}}
+ @media(prefers-reduced-motion:reduce){.social,.social span,.keys div{animation:none}}
+</style>
+<script>
+ const full=[...document.querySelectorAll('content-week .full')];
+ const picks=[...document.querySelectorAll('content-week .picks button')];
+ picks.forEach((b,i)=>b.addEventListener('click',()=>{
+  picks.forEach((x,j)=>{x.setAttribute('aria-pressed',String(i===j));full[j].classList.toggle('on',i===j)});
+ }));
+</script>

@@ -1,0 +1,86 @@
+/* One unit is the size of the surrounding wordmark. The mechanical depth
+   stays the same proportion in the header, the About heading and the footer. */
+.ctrl-mark, .our-team .ctrl-mark{
+  position:relative;display:inline-flex;align-items:center;gap:.135em;
+  vertical-align:baseline;line-height:1;letter-spacing:-.065em;
+  font-family:var(--sans);font-weight:800;white-space:nowrap;
+  --key-floor:#10100f;--key-edge:#141412;--key-hi:#434340;--key-low:#242422;
+  --key-bevel:#626260;--key-ink:#fffefb;
+}
+a.logo:has(.ctrl-mark){display:inline-flex;align-items:center;min-height:44px}
+.ctrl-mark .ctrl-base{
+  display:inline-block;position:relative;align-self:center;flex:none;
+  width:2.12em;height:1.106em;top:.018em;font:inherit;line-height:1;
+  border-radius:.198em .198em .222em .222em;
+  background:linear-gradient(to bottom,#5c5c59 0%,#252523 19%,#151514 82%,#0e0e0e 99%);
+  box-shadow:0 .018em .015em #10100e80,0 .058em .076em #20180e33,0 .115em .188em #352d2114;
+}
+.ctrl-mark .ctrl-base::before{
+  content:'';position:absolute;inset:.011em .012em .018em;border-radius:inherit;
+  background:linear-gradient(90deg,#4a4a4955,transparent 14%,#09090836 50%,transparent 84%,#4444434d),
+    conic-gradient(from 0deg at 50% 40%,#676765 0deg 55deg,#323230 61deg 114deg,#1a1a19 126deg 232deg,#41413f 244deg 301deg,#676765 307deg 360deg);
+  box-shadow:inset .008em -.012em .024em #0009,inset 0 .012em .026em #ffffff38;
+}
+.ctrl-mark .ctrl-spill{display:block;position:absolute;inset:68% 5% -30%;border-radius:50%;opacity:0;
+  background:radial-gradient(ellipse,#97c6ccb3 1%,#78969a50 41%,#78969a00 72%);pointer-events:none}
+.ctrl-mark .ctrl-top{
+  position:absolute;inset:.072em .137em .355em;display:flex;align-items:center;justify-content:center;
+  font:inherit;font-size:.54em;letter-spacing:-.022em;line-height:1;
+  color:var(--key-ink);border-radius:.296em;
+  border:max(.6px,.015em) solid #1e1e1c;
+  box-shadow:inset 0 .023em .019em #ffffff52,inset .019em 0 .032em #ffffff1c,
+    inset 0 -.023em .026em #0004,0 .012em .017em #0006;
+  background:radial-gradient(105% 85% at 51% -18%,#ffffff0c,transparent 85%),
+    radial-gradient(81% 110% at 50% 17%,#11111142,transparent 90%),linear-gradient(178deg,#484846,#30302f 74%,#40403e);
+  transform-origin:50% 86%;
+}
+.ctrl-mark .ctrl-legend{
+  display:block;font:inherit;color:inherit;text-shadow:0 .022em .015em #0009;
+  letter-spacing:-.02em;font-weight:760;
+}
+.ctrl-mark .ctrl-lamp{
+  position:absolute;top:11%;left:8%;width:.37em;height:.052em;border-radius:.1em;
+  display:block;background:#161614;box-shadow:0 .013em .012em #ffffff3b;
+}
+.ctrl-mark .ctrl-lamp::after{content:'';display:block;position:absolute;inset:0;
+  background:#b6d9de;border-radius:inherit;opacity:var(--lit,0);
+  box-shadow:0 0 .06em #8bb1b6,0 0 .15em #78969a}
+@media (max-width:740px){.logo .ctrl-mark .ctrl-lamp{display:none}}
+.ctrl-mark .ctrl-done{color:inherit;display:inline-block;font:inherit;line-height:1}
+.ctrl-mark .ctrl-period{
+  color:var(--flame);font:inherit;display:inline-block;position:relative;
+  transform-origin:50% 79%;font-style:normal;
+}
+.ctrl-mark .ctrl-tip{
+  position:absolute;top:76%;left:68%;width:0;height:0;
+  display:block;pointer-events:none;user-select:none;z-index:5;
+}
+.ctrl-tip .ctrl-arrow{
+  position:absolute;left:-.18em;top:-.18em;width:1.98em;height:auto;
+  max-width:none;opacity:0;transform-origin:9% 8%;pointer-events:none;
+  filter:drop-shadow(.06em .14em .105em #28150644);
+}
+.ctrl-tip .ctrl-ring{
+  display:block;position:absolute;width:2.9em;height:2.9em;left:-1.45em;top:-1.45em;
+  border:.105em solid #91b4b9;border-radius:50%;pointer-events:none;opacity:0;
+}
+.site-footer .ctrl-mark{
+  --key-floor:#aca99f;--key-edge:#d4d2c9;--key-hi:#fffffb;--key-low:#ecebe4;
+  --key-bevel:#fff;--key-ink:#1a1918;--flame:#78969a;
+}
+.site-footer .ctrl-mark .ctrl-base{background:#a6a59e}
+.site-footer .ctrl-mark .ctrl-base::before{background:linear-gradient(90deg,#b2b0a9,#9e9d96 55%,#aeadab)}
+.site-footer .ctrl-mark .ctrl-top{background:linear-gradient(#fffffc,#ebeae2);border-color:#efeee9;box-shadow:inset 0 .036em white,0 .015em .028em #0004}
+.site-footer .ctrl-mark .ctrl-legend{text-shadow:none}
+.site-footer .ctrl-mark .ctrl-lamp{background:#bbb9af}
+.our-team .ctrl-mark{margin:.12em 0 .07em .083em;vertical-align:-.14em}
+.site-footer .ctrl-mark .ctrl-arrow{width:1.76em}
+.our-team .ctrl-mark .ctrl-arrow{width:1.47em;left:-.13em;top:-.13em}
+.our-team .ctrl-mark .ctrl-ring{border-width:.068em}
+@media (max-width:740px){
+  .ctrl-mark .ctrl-arrow{width:1.93em}
+  .our-team .ctrl-mark .ctrl-arrow{width:1.65em}
+}
+@media (prefers-reduced-motion:reduce){
+  .ctrl-mark .ctrl-tip{display:none}
+}

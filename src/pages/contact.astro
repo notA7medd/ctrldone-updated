@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Emblem from '../components/Emblem.astro';
+import {SITE} from '../config/site';
+import {stories} from '../data/stories.js';
+import '../styles/letter.css';
+const labels=['Web & software','Marketing & SEO','AI & automation','Data','Cybersecurity','Cloud & networks'];
+const times = [
+ ['Within 2 weeks','It’s urgent'],
+ ['Within a month','Soon'],
+ ['1 to 3 months','Room to plan'],
+ ['More than 3 months','A bigger project'],
+ ['Flexible','Not decided yet']
+];
+const questions=[
+ ['Do I need a brief?', 'A few lines are enough. Tell us what someone should be able to do, where they get stuck and what you’ve tried. A link helps, too.'],
+ ['Can you work with our current setup?', 'Yes. Send us the name of your platform and what you want to change. We’ll check what can stay and flag any limits before we quote.'],
+ ['When do we talk about price?', 'Once we understand what needs to change, we’ll put the scope, cost and timing in writing. If you have a fixed budget, tell us so we can suggest what to tackle first.']
+];
+---
+<Base title="Contact" description="Planning a website or a cybersecurity review? Send your brief to ctrldone on WhatsApp. We’ll put the scope, cost and timeline in writing.">
+ <div class="wrap post-office" data-studio>
+  <section class="write-us">
+   <div class="post-side">
+    <h1 aria-label="Let’s talk."><span>Let’s</span> <span>talk<i>.</i></span></h1>
+    <p>What’s getting in the way? Tell us where you’re stuck and we’ll suggest a first step.</p>
+    <div class="quick"><a class="q-wa" href={'https://wa.me/'+SITE.whatsapp}>Chat on WhatsApp</a><!--email_off--><a href={'mailto:'+SITE.supportEmail+'?subject='+encodeURIComponent('Project enquiry')}>Email us</a><!--/email_off-->{SITE.bookingUrl && <a href={SITE.bookingUrl} target="_blank" rel="noopener">Book a call</a>}</div>
+    <div class="mail-art" aria-hidden="true">
+     <div class="mail-orbit">
+      <div class="mail-back"></div>
+      <div class="note-paper">
+       <div class="address">To <b>ctrldone<i>.</i></b></div>
+       <div class="stamp">
+        <svg viewBox="0 0 90 98"><rect width="90" height="98" fill="#d8e4e5"/><circle cx="64" cy="24" fill="#43636a" r="13"/><path d="M10 71 60 34 90 67V82H0Z" fill="#476368"/><path d="M0 62 34 22 81 73H0Z" fill="#242321"/><path d="M0 62 34 22 23 70H0Z" fill="#78969a"/><path d="M0 70 90 64V98H0Z" fill="#f4f5f3"/><text x="45" y="88" text-anchor="middle" fill="#242321" font-size="17" font-weight="800" letter-spacing="2">CAIRO</text></svg>
+       </div>
+       <svg class="postmark" viewBox="0 0 112 45" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 9 C36 -8 60 27 111 5 M1 21 C36 4 60 39 111 17 M1 33 C36 16 60 51 111 29"/></svg>
+       <strong class="note-topic">Project enquiry</strong>
+       <div class="ink-strokes"></div>
+      </div>
+      <div class="mail-pocket"><div></div><div></div><div></div></div>
+      <div class="mail-seal"><svg viewBox="0 0 72 72" fill="none"><circle cx="36" cy="36" r="33" stroke="#ffffff55" stroke-dasharray="2 3"/><path d="m16 32 39-14-12 37-10-14-17-9Zm17 9 22-23" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+     </div>
+    </div>
+    <img class="guide" src="/mascot/full-body/curious.webp" alt="" />
+   </div>
+   <form class="brief-sheet" method="post" data-brief data-wa={SITE.whatsapp} data-email={SITE.email} novalidate>
+    <fieldset>
+     <legend>What can we help with?</legend>
+     <div class="topic-list">{stories.map((s,i)=>
+      <label><input type="checkbox" name="service" value={labels[i]} data-service={s.id}/><span><Emblem id={s.id}/>{labels[i]}</span></label>)}
+      <label><input type="checkbox" name="service" value="Not sure yet" data-service="unsure"/><span>Not sure yet</span></label>
+     </div>
+    </fieldset>
+    <div class="letter-field">
+     <label for="details">What would you like to change?</label>
+     <textarea name="details" id="details" required maxlength="1600" dir="auto" rows="3" placeholder="We take orders by DM and lose track of who’s paid."></textarea>
+    </div>
+    <div class="letter-field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="90" dir="auto" placeholder="First name is fine"/></div>
+    <fieldset class="reach" aria-describedby="reach-note">
+     <legend>How can we reach you?</legend>
+     <p id="reach-note">Add an email or a phone number. One is enough.</p>
+     <div class="sender">
+      <div class="letter-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="180" placeholder="you@company.com" /></div>
+      <div class="letter-field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr" placeholder="+20 1X XXXX XXXX" /></div>
+     </div>
+    </fieldset>
+    <fieldset class="when">
+     <legend>When do you need it?</legend>
+     <div class="when-list">{times.map(([t,hint])=>
+      <label><input type="radio" name="timeline" value={t} checked={t==='Flexible'}/><span><b>{t}</b><small>{hint}</small></span></label>)}
+     </div>
+    </fieldset>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <p class="brief-privacy" id="brief-privacy">“Send request” delivers your brief straight to our team. If you choose WhatsApp, WhatsApp receives it in the preview link and we see it after you press Send. <a href="/privacy/#enquiries" target="_blank" rel="noopener noreferrer">How we use your details</a></p>
+    <div class="post-actions">
+     <button type="submit" class="post-submit" aria-describedby="brief-privacy">Send request</button>
+     <button type="button" data-whatsapp>Review on WhatsApp</button>
+     <button type="button" data-copy>Copy brief</button>
+    </div>
+    <p class="send-state" role="status" aria-live="polite"></p>
+    <textarea class="copy-text" hidden readonly aria-label="Brief to copy"></textarea>
+   </form>
+  </section>
+  <section class="post-faq">
+    <h2>Before you ask<i>.</i></h2>
+    <div class="faq">{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+ </div>
+</Base>
