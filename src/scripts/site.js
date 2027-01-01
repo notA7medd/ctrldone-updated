@@ -99,6 +99,7 @@ function onPage() {
 
   const book = document.querySelector('.services-book');
   if (book) cleanups.push(initServices(book, initStudio));
+  else if (document.querySelector('.about-book')) cleanups.push(initStudio());
 
   // Synchronize the first Home story and the grid with the transparent reveal.
   let stopStudio;

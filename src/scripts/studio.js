@@ -9,7 +9,7 @@ const clamp=(v,min=0,max=1)=>Math.min(max,Math.max(min,v));
 export function initStudio(root=document.querySelector('main')){
  const find=(s,el=root)=>el.querySelector(s),list=(s,el=root)=>[...el.querySelectorAll(s)];
  const intro=find('.intro-scene'),method=find('[data-method]'),closing=find('[data-close]'),feature=find('.store-inner');
- if(!intro&&!method&&!closing&&!find('.story-pair'))return patterns(root);
+ if(!intro&&!method&&!closing&&!find('.story-pair')&&!find('.about-book'))return patterns(root);
  const ctl=new AbortController(),on=(el,k,fn)=>el.addEventListener(k,fn,{passive:true,signal:ctl.signal});
  const rm=matchMedia('(prefers-reduced-motion: reduce)'),reduced=rm.matches;
  const timelines=[],cleanup=[],visible=new Set(),play=(animation,el)=>{animation.pause();timelines.push([animation,el]);};

@@ -1,0 +1,157 @@
+---
+import {stories} from '../data/stories.js';
+const ordered=['web','ai','security','data','seo','network'].map(id=>stories.find(x=>x.id===id));
+---
+<hero-3d data-i="0">
+ <canvas aria-hidden="true"></canvas>
+ <div class="in wrap">
+  <p class="loc">Digital studio in Cairo, Egypt</p>
+  <h1 aria-label="We build websites, grow brands, build AI tools, secure systems, make data clear and link branches.">
+   <span aria-hidden="true" class="on"><small>Press Ctrl.</small><em>Consider it done.</em></span>{ordered.map(s=><span aria-hidden="true"><small>{s.line[0]}</small><em>{s.line[1]}</em></span>)}
+  </h1>
+  <div class="links"><a class="go" href={import.meta.env.BASE_URL+'work/'}>Explore projects</a><a href={import.meta.env.BASE_URL+'services/'}>Our services</a></div>
+  <div class="tabs" role="group" aria-label="Choose a service"><button type="button" aria-pressed="true">Ctrl + done</button>{ordered.map(s=><button type="button" aria-pressed="false">{s.title}</button>)}</div>
+ </div>
+ <p class="hint" aria-hidden="true">Grab it and pull</p>
+ <button type="button" class="hold" aria-pressed="false">Pause</button>
+</hero-3d>
+<style>
+ hero-3d{display:block;cursor:crosshair;user-select:none;position:relative;height:max(600px,calc(100svh - 83px));overflow:hidden;background:#000;color:#f3f1ec;touch-action:pan-y}
+ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+ canvas:active{cursor:grabbing}
+ .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-block:40px 24px;box-sizing:border-box;pointer-events:none}
+ .in a,.in button{pointer-events:auto}
+ .loc{margin:auto 0 0;font-size:.95rem;color:#a9b0ba}
+ h1{display:grid;margin:14px 0 28px;font-size:clamp(2.7rem,min(6.6vw,11svh),6.4rem);line-height:.98;letter-spacing:-.055em;font-weight:500}
+ h1>span{grid-area:1/1;opacity:0;translate:0 40px;filter:blur(18px);transition:opacity .6s,translate .8s,filter .8s}
+ h1>span.on{opacity:1;translate:none;filter:none}
+ small{display:block;font-size:.45em;font-weight:300;letter-spacing:-.02em;margin-bottom:.15em}
+ .links{display:flex;gap:28px;align-items:center;margin-bottom:clamp(26px,5svh,56px)}
+ .links a{color:inherit;font-weight:700}
+ .go{background:#f3f1ec;color:#05070b!important;border-radius:99px;padding:15px 28px;text-decoration:none}
+ .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+ :global(#folio) hero-3d .tabs button,.tabs button{background:none;border:0;border-top:2px solid #ffffff26;padding:14px 0 0;color:#8e959f;font:650 .9rem var(--sans);text-align:start;cursor:pointer}
+ .tabs button[aria-pressed=true]{color:#fff;border-color:#3fb6c2}
+ .hold{position:absolute;right:24px;top:20px;background:#ffffff12;border:1px solid #ffffff33;color:#fff;border-radius:99px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(10px)}
+ @media(max-width:780px){.tabs{display:flex;overflow-x:auto}.tabs button{flex:0 0 130px}}
+ @media(prefers-reduced-motion:reduce){h1>span{transition:none}}
+ .in{align-items:center;text-align:center;padding-block:24px 22px}
+ h1{justify-items:center;margin:8px 0 18px;font-size:clamp(2.4rem,min(5vw,9svh),5rem)}
+ h1>span{line-height:1.08}
+ h1 small{display:inline;font-size:1em;margin-inline-end:.25em}
+ .links{margin-bottom:24px}
+ .tabs{align-self:stretch}
+ @media(max-width:780px){h1 small{display:block;font-size:.55em}}
+ .hint{position:absolute;left:24px;top:22px;margin:0;font-size:.9rem;color:#c6dedf;pointer-events:none}
+</style>
+<script>
+ const el=document.querySelector('hero-3d') as HTMLElement|null;
+ if(el){
+  const cv=el.querySelector('canvas')!,g=cv.getContext('2d')!,lines=[...el.querySelectorAll('h1>span')],tabs=[...el.querySelectorAll<HTMLButtonElement>('.tabs button')],hold=el.querySelector<HTMLButtonElement>('.hold')!;
+  // Brand teals and sage, with a warm off-white for the CTRL legend.
+  const colors=['#116670','#2f97a3','#78969a','#c6dedf','#fffaf3'];
+  const small=innerWidth<780,N=small?1100:2400,TAU=Math.PI*2,rnd=Math.random;
+  type P=[number,number,number];
+  const fib=(i:number,r:number):P=>{const y=1-2*(i+.5)/N,a=i*2.39996,s=Math.sqrt(1-y*y);return [Math.cos(a)*s*r,y*r,Math.sin(a)*s*r]};
+  // Letters sampled from an offscreen canvas, laid on the keycap's top face.
+  const off=document.createElement('canvas');off.width=240;off.height=100;
+  const o=off.getContext('2d')!;o.font='800 82px Manrope,Arial,sans-serif';o.textAlign='center';o.textBaseline='middle';o.fillText('CTRL',120,54);
+  const data=o.getImageData(0,0,240,100).data,ink:number[][]=[];
+  for(let y=0;y<100;y+=2)for(let x=0;x<240;x+=2)if(data[(y*240+x)*4+3]>128)ink.push([(x-120)/140,(y-50)/140]);
+  const TEXT=Math.round(N*.36);
+  const key=(i:number):P=>{
+   if(i<TEXT){const q=ink[Math.floor(i*ink.length/TEXT)];return [q[0]*1.05,.4,q[1]*1.05]}
+   const side=i%4,u=rnd()*2-1,edge=i%5<3,v=edge?(rnd()<.5?0:1):rnd(),w=1.2-.25*v,d=.9-.22*v,y=-.38+.76*v;
+   return side<2?[u*w,y,side?d:-d]:[side===2?w:-w,y,u*d];
+  };
+  const forms:((i:number)=>P)[]=[key,
+   i=>fib(i,1),
+   i=>fib(i,i%3?1.05:.45),
+   i=>{const rows=28,v=Math.floor(i/N*rows)/(rows-1),x=((i*rows/N)%1)*2-1,w=v<.45?.85:.85*Math.sqrt(Math.max(0,1-((v-.45)/.55)**2));return [x*w,1.05-v*2.1,.35*(1-x*x)]},
+   i=>{const c=i%35,x=c%7,z=Math.floor(c/7),h=.25+((x+z)/10)**2*1.6;return [(x-3)*.3,-.9+rnd()*h,(z-2)*.3]},
+   i=>{ // search lens with a rising arrow: marketing and SEO
+    const j=fib(i,.05),m=i%20,u=rnd();let x:number,y:number;
+    if(m<10){const a=i*2.39996,r=.74+(i%2)*.12;x=-.22+Math.cos(a)*r;y=.22+Math.sin(a)*r}
+    else if(m<15){const w=((i%5)-2)*.045;x=.36+u*.72+w;y=-.36-u*.72+w}
+    else{const seg=[[-.68,-.08,-.36,.24],[-.36,.24,-.14,.04],[-.14,.04,.24,.5],[.24,.5,-.04,.5],[.24,.5,.24,.22]][i%5];x=seg[0]+(seg[2]-seg[0])*u;y=seg[1]+(seg[3]-seg[1])*u}
+    return [x+j[0],y+j[1],j[2]*3];
+   },
+   i=>{const hubs:P[]=[[0,0,0],[-1.1,.6,0],[1.1,.7,.2],[-.8,-.8,.4],[.9,-.7,-.4]],c=hubs[i%5],f=fib(i,i%5?.28:.42);return [c[0]+f[0],c[1]+f[1],c[2]+f[2]]}
+  ];
+  const targets=forms.map(f=>Array.from({length:N},(_,i)=>f(i)));
+  const pts=targets[0].map(()=>[(rnd()-.5)*6,(rnd()-.5)*6,(rnd()-.5)*6]);
+  const dust=Array.from({length:small?160:520},()=>[rnd(),rnd(),rnd()]);
+  const M=N+1000,off2=new Float32Array(M*4),grip=new Float32Array(M),at2=new Float32Array(M*2);
+  let gx=0,gy=0,kx=0,ky=0;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)');
+  let at=0,turn=0,tilt=0,pitch=.85,W=0,H=0,mx=-999,my=-999,drag=false,moved=0,px=0,py=0,seen=true,paused=false,lookX=0,lookY=0,sx=0,sy=0,shock=9999,pulse=9,press=0,last=0,clock=0,t=0,raf=0;
+  const set=(i:number)=>{at=i;turn=tilt=0;pulse=0;press=1;lines.forEach((l,j)=>l.classList.toggle('on',i===j));tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));wake()};
+  const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(frame)};
+  function frame(ms:number){
+   raf=0;const dt=Math.min(.05,(ms-last)/1000||.016);last=ms;
+   const still=paused||calm.matches;
+   if(!still){t+=dt;clock+=dt;pulse+=dt*2.2;press*=Math.pow(.02,dt);if(clock>(at?4.5:7)){clock=0;set((at+1)%7)}}
+   g.clearRect(0,0,W,H);
+   const wide=W>900,cx=W*.5,cy=H*(wide?.33:.28),R=Math.min(W*(wide?.24:.32),H*(wide?.235:.19));
+   lookX+=((mx<0?0:mx/W-.5)-lookX)*.06;lookY+=((my<0?0:my/H-.5)-lookY)*.06;shock+=dt*1400;
+   const yaw=turn+lookX*.9+(at===1||at===2||at===6?t*.25:Math.sin(t*.5)*.32),k=still?1:1-Math.pow(.015,dt);
+   pitch+=((at?-.12:.85)+tilt+lookY*.5-pitch)*k;
+   const cs=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+   const paths=colors.map(()=>new Path2D());
+   const web=new Path2D();
+   const react=(X:number,Y:number,reach:number,id:number):[number,number]=>{
+    at2[id*2]=X;at2[id*2+1]=Y;
+    const o=id*4,pull=drag?grip[id]:0;
+    // pull gets harder the further you drag
+    const lx=mx-gx,ly=my-gy,res=1.15/(1+Math.hypot(lx,ly)/420);
+    off2[o+2]=(off2[o+2]+(lx*res*pull-off2[o])*.07)*.91;off2[o+3]=(off2[o+3]+(ly*res*pull-off2[o+1])*.07)*.91;
+    const hx=X+off2[o]-mx,hy=Y+off2[o+1]-my,hd=Math.hypot(hx,hy);
+    if(!drag&&hd<170&&hd>0){const f=(170-hd)*.014/hd;off2[o+2]+=hx*f;off2[o+3]+=hy*f}
+    off2[o]+=off2[o+2];off2[o+1]+=off2[o+3];
+    X+=off2[o];Y+=off2[o+1];
+    if(drag&&pull>.55&&id%9===0){web.moveTo(kx,ky);web.lineTo(X,Y)}
+    const dx=X-mx,dy=Y-my,d=Math.hypot(dx,dy);
+    if(!drag&&d<reach&&d>0){const f=(reach-d)*.55/d;X+=dx*f;Y+=dy*f;if(d>reach*.45&&rnd()<.5){web.moveTo(mx,my);web.lineTo(X,Y)}}
+    const ex=X-sx,ey=Y-sy,e=Math.hypot(ex,ey)||1,w=Math.max(0,1-Math.abs(e-shock)/90)*46;
+    return [X+ex/e*w,Y+ey/e*w];
+   };
+   const put=(c:number,x:number,y:number,s:number,a:number)=>{const q=paths[c];q.moveTo(x+Math.cos(a)*s,y+Math.sin(a)*s);q.lineTo(x+Math.cos(a+2.09)*s,y+Math.sin(a+2.09)*s);q.lineTo(x+Math.cos(a+4.19)*s,y+Math.sin(a+4.19)*s);q.closePath()};
+   pts.forEach((p,i)=>{
+    const goal=targets[at][i];for(let a=0;a<3;a++)p[a]+=(goal[a]-p[a])*k;
+    const legend=at===0&&i<TEXT,py0=p[1]-(at===0&&i<TEXT?press*.25:press*.08);
+    const x=p[0]*cs-p[2]*sn,z0=p[0]*sn+p[2]*cs,y=py0*cp-z0*sp,z=py0*sp+z0*cp,f=3.6/(3.6-z);
+    let X=cx+x*R*f,Y=cy-y*R*f;
+    [X,Y]=react(X,Y,120,i);
+    const ring=Math.max(0,1-Math.abs(Math.hypot(X-cx,Y-cy)/R-pulse)*4);
+    put(legend||ring>.5?4:z<-.3?0:i%11===0?3:1+i%2,X,Y,((legend?2.6:2.2)+ring*3)*f,i+(still?0:t*.6));
+   });
+   dust.forEach(([u,v,c],i)=>{
+    let X=((u*W+t*6*(c+.2)-lookX*90*c)%W+W)%W,Y=v*H+Math.sin(t*.5+i)*8-lookY*60*c;
+    [X,Y]=react(X,Y,190,N+i);put(i%4,X,Y,2+c*3.5,i+t*.3);
+   });
+   g.lineWidth=.6;g.strokeStyle='#3fb6c255';g.stroke(web);
+   if(drag){ // rubber band: the knot lags behind the pointer
+    kx+=(gx+(mx-gx)*.55-kx)*.18;ky+=(gy+(my-gy)*.55-ky)*.18;
+    g.lineWidth=1.5;g.strokeStyle='#c6dedf';g.beginPath();g.moveTo(kx,ky);g.lineTo(mx,my);g.stroke();
+    g.beginPath();g.arc(kx,ky,9,0,TAU);g.stroke();g.beginPath();g.arc(mx,my,4,0,TAU);g.stroke();
+   }
+   g.lineWidth=1;paths.forEach((q,c)=>{g.strokeStyle=colors[c];g.stroke(q)});
+   if(!still||drag)wake();
+  }
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>{clock=-6;set(i)}));
+  hold.addEventListener('click',()=>{paused=!paused;hold.setAttribute('aria-pressed',String(paused));hold.textContent=paused?'Play':'Pause';wake()});
+  el.addEventListener('pointerdown',e=>{if((e.target as Element).closest('a,button'))return;const b=el.getBoundingClientRect();sx=e.clientX-b.left;sy=e.clientY-b.top;drag=true;moved=0;px=e.clientX;py=e.clientY;mx=gx=kx=sx;my=gy=ky=sy;
+   for(let i=0;i<N+dust.length;i++){const d=Math.hypot(at2[i*2]-gx,at2[i*2+1]-gy);grip[i]=Math.max(0,1-d/310)**.6}wake()});
+  el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+   if(drag){moved+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);px=e.clientX;py=e.clientY;clock=0}
+   wake();
+  });
+  el.addEventListener('pointerup',e=>{if(drag&&moved<6&&!(e.target as Element).closest('a,button')){clock=-2;shock=0;set((at+1)%7)}drag=false});
+  el.addEventListener('pointercancel',()=>drag=false);
+  el.addEventListener('pointerleave',()=>{mx=my=-999});
+  new ResizeObserver(()=>{const d=Math.min(devicePixelRatio,1.5);W=el.clientWidth;H=el.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);wake()}).observe(el);
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;wake()}).observe(el);
+  wake();
+ }
+</script>

@@ -1,4 +1,8 @@
 ---
-import ServiceBook from '../components/ServiceBook.astro';
+import Base from '../layouts/Base.astro';
+import HomeStory from '../components/HomeStory.astro';
 ---
-<ServiceBook/>
+<Base title="Services" description="Websites, AI and automation, cybersecurity, data, marketing and networks from ctrldone.">
+ <h1 class="sr-only">Our services</h1>
+ <HomeStory say={false}/>
+</Base>

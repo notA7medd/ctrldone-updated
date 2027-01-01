@@ -11,7 +11,8 @@
     "preview:astro": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "three": "^0.180.0"
   },
   "engines": {
     "node": ">=22.23.4"
