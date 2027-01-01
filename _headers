@@ -1,0 +1,33 @@
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=604800
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-vMvIzzZM/9/pCFCTqn6GV58JhaP2Dvt7AY2j+WlgZlA=' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.ctrldone.net/chat; upgrade-insecure-requests
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/content.json
+  Cache-Control: no-store
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+# Reuse static HTML briefly for internal navigation.
+/
+  Cache-Control: private, max-age=30, must-revalidate
+/services/
+  Cache-Control: private, max-age=30, must-revalidate
+/work/
+  Cache-Control: private, max-age=30, must-revalidate
+/about/
+  Cache-Control: private, max-age=30, must-revalidate
+/contact/
+  Cache-Control: private, max-age=30, must-revalidate
+/terms/
+  Cache-Control: private, max-age=30, must-revalidate
+/privacy/
+  Cache-Control: private, max-age=30, must-revalidate
+/cookies/
+  Cache-Control: private, max-age=30, must-revalidate
+/security/
+  Cache-Control: private, max-age=30, must-revalidate

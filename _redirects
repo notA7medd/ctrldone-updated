@@ -1,0 +1,4 @@
+# Cloudflare's zone redirect handles www and HTTP. Pages accepts paths here.
+/home/ / 301
+/sitemap /sitemap.xml 301
+/sitemap/ /sitemap.xml 301

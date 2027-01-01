@@ -3,6 +3,7 @@ import { origin } from './src/config/domain.mjs';
 
 export default defineConfig({
   site: origin,
-  base: '/ctrldone-updated',
+  base: '/',
+  cacheDir: './.astro',
   build: { format: 'directory' },
 });

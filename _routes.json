@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/ctrldone-updated/api/lead",
+    "/ctrldone-updated/refunds",
+    "/ctrldone-updated/refunds/",
+    "/ctrldone-updated/refunds/index.html",
+    "/ctrldone-updated/refunds.html",
+    "/ctrldone-updated/security.txt",
+    "/ctrldone-updated/.well-known/security.txt"
+  ],
+  "exclude": []
+}
